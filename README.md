@@ -92,6 +92,17 @@ Built on `config/sparse_cascade_and_sharding_grid.json` using live measured prod
 PYTHONPATH=src python3 -m idea_swarm.cli cascade-plan
 ```
 
+## Federated Multi-Mirror Storage & Distilled TAEDRI/Baltor Core (`v0.7.0`)
+
+Built on `config/federated_storage_and_taedri_grid.json`:
+- **`FederatedStorageRouter` (`federated_storage.py`)**: Content-addressed (`sha256`, Baltor-style `blobs/sha256/<ab>/<digest>`) placement router across Cloudflare R2, GitHub Raw, HuggingFace Parquet, AWS S3 ETL, and Private Cold Vault enforcing Trust-Zone firewalls, `$0` public egress protection, and SHA-256 failover verification.
+- **Distilled TAEDRI & Baltor Primitives (`taedri_baltor_mechanisms.py`)**: `ChainFusionCompiler` (co-adoption composite kits/fusions), `WinnersCurseShrinkageEstimator` (breadth-corrected empirical Bayes selection), `NegativeTwinNogoodLedger` (context-qualified failure regimes), `SubgraphMemoizationCache` (byte-identical sub-graph reuse), `FencedLeaseAndBarrenLoopGuard` (monotonic fencing tokens + barren-reselection circuit breaker), and `DeterministicRepresentationExpander` (zero-model multi-plane recall expansion gated on held-out ablation).
+
+```bash
+# Plan multi-mirror placement for a 120 MiB public Parquet dataset at 200 RPM
+PYTHONPATH=src python3 -m idea_swarm.cli storage-route --artifact-id public-lake-v1 --visibility public --format parquet --size-mb 120 --rpm 200
+```
+
 ## Run Tests & Conformance Gates
 
 ```bash

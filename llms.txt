@@ -9,6 +9,7 @@
 - Search Protocols & Checklists Grid: config/search_protocols_and_checklists_grid.json
 - 1M+ Scale, Site Index & User Retrieval Grid: config/scale_1m_and_site_index_grid.json
 - Sparse 3.77M Cascade & Beyond-10GB Sharding Grid: config/sparse_cascade_and_sharding_grid.json
+- Federated Multi-Mirror Storage & Distilled TAEDRI/Baltor Grid: config/federated_storage_and_taedri_grid.json
 
 ## Quick Commands
 - Run tests and mechanical AST/naming conformance gates: `PYTHONPATH=src python3 -m pytest -v`
@@ -20,3 +21,4 @@
 - Mutate and enrich thin bits into POST /bits/add patches: `PYTHONPATH=src python3 -m idea_swarm.cli mutate-bits --input /tmp/bits.jsonl`
 - Compute 1M+ sharded capacity plan & lattice gap probes: `PYTHONPATH=src python3 -m idea_swarm.cli scale-plan --target-bits 1200000`
 - Compute 3.77M sparse cascade compression & beyond-10GB D1+R2 scaling projections: `PYTHONPATH=src python3 -m idea_swarm.cli cascade-plan`
+- Plan content-addressed multi-mirror storage placement: `PYTHONPATH=src python3 -m idea_swarm.cli storage-route --artifact-id demo --visibility public --format parquet --size-mb 120 --rpm 200`

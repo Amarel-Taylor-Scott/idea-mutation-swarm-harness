@@ -36,6 +36,15 @@ from .sparse_cascade_and_sharding import (
     BeyondTenGbShardedRouter,
     SparseLatticeCascadeEngine,
 )
+from .federated_storage import FederatedStorageRouter, StorageLocatorManifest
+from .taedri_baltor_mechanisms import (
+    ChainFusionCompiler,
+    DeterministicRepresentationExpander,
+    FencedLeaseAndBarrenLoopGuard,
+    NegativeTwinNogoodLedger,
+    SubgraphMemoizationCache,
+    WinnersCurseShrinkageEstimator,
+)
 
 __all__ = [
     "GridLedger",
@@ -75,4 +84,12 @@ __all__ = [
     "ScaleArchitecturePlanner",
     "SparseLatticeCascadeEngine",
     "BeyondTenGbShardedRouter",
+    "FederatedStorageRouter",
+    "StorageLocatorManifest",
+    "ChainFusionCompiler",
+    "WinnersCurseShrinkageEstimator",
+    "NegativeTwinNogoodLedger",
+    "SubgraphMemoizationCache",
+    "FencedLeaseAndBarrenLoopGuard",
+    "DeterministicRepresentationExpander",
 ]

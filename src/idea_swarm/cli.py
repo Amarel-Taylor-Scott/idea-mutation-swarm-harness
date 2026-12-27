@@ -19,6 +19,7 @@ from .bit_mutator_harness import BitMutatorHarness
 from .user_retrieval import UserRetrievalProfile, UserScopedRetrievalEngine
 from .research_routine_harness import DemandLatticeGapHarvester, ScaleArchitecturePlanner, SiteIndexBandit
 from .sparse_cascade_and_sharding import BeyondTenGbShardedRouter, SparseLatticeCascadeEngine
+from .federated_storage import FederatedStorageRouter
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
@@ -27,6 +28,7 @@ DEFAULT_MULTI_GRID = Path(__file__).resolve().parents[2] / "config" / "multi_dom
 DEFAULT_PROTO_GRID = Path(__file__).resolve().parents[2] / "config" / "search_protocols_and_checklists_grid.json"
 DEFAULT_SCALE_GRID = Path(__file__).resolve().parents[2] / "config" / "scale_1m_and_site_index_grid.json"
 DEFAULT_SHARD_GRID = Path(__file__).resolve().parents[2] / "config" / "sparse_cascade_and_sharding_grid.json"
+DEFAULT_FED_GRID = Path(__file__).resolve().parents[2] / "config" / "federated_storage_and_taedri_grid.json"
 DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
@@ -99,6 +101,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_sr = sub.add_parser("shard-route", help="Route a query to bounded D1 shards and Vectorize indexes.")
     p_sr.add_argument("--shard-grid", type=Path, default=DEFAULT_SHARD_GRID, help="Path to sparse_cascade_and_sharding_grid.json.")
     p_sr.add_argument("--query", type=str, required=True, help="Query string to route.")
+
+    p_st = sub.add_parser("storage-route", help="Plan content-addressed multi-mirror placement across R2, GitHub, HuggingFace, S3, and Cold Vault.")
+    p_st.add_argument("--fed-grid", type=Path, default=DEFAULT_FED_GRID, help="Path to federated_storage_and_taedri_grid.json.")
+    p_st.add_argument("--artifact-id", type=str, required=True, help="Artifact identifier.")
+    p_st.add_argument("--visibility", choices=["public", "private"], default="public", help="Trust-zone visibility.")
+    p_st.add_argument("--format", type=str, default="jsonl", help="Artifact format (jsonl, parquet, sqlite, blob).")
+    p_st.add_argument("--size-mb", type=float, default=1.0, help="Estimated artifact size in MiB.")
+    p_st.add_argument("--rpm", type=int, default=100, help="Expected requests per minute.")
     return ap
 
 
@@ -182,6 +192,19 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "shard-route":
         router = BeyondTenGbShardedRouter.from_file(args.shard_grid)
         print(json.dumps({"query": args.query, "target_shards": router.route_query_shards(args.query)}, indent=2))
+        return 0
+
+    if args.command == "storage-route":
+        frouter = FederatedStorageRouter.from_file(args.fed_grid)
+        fake_bytes = b"0" * max(1, int(args.size_mb * 1048576))
+        manifest = frouter.plan_placement(
+            artifact_id=args.artifact_id,
+            payload_bytes=fake_bytes,
+            visibility=args.visibility,
+            artifact_format=args.format,
+            expected_rpm=args.rpm,
+        )
+        print(json.dumps(manifest.to_dict(), indent=2))
         return 0
 
     if args.command == "cloud-pc":

@@ -1,0 +1,85 @@
+{
+  "schema_id": "universal.federated_storage_and_taedri_grid.v1",
+  "version": "1.0.0",
+  "created_at": "2026-12-27",
+  "description": "Domain-agnostic Configuration Settings Grid governing content-addressed multi-mirror federated storage placement (Cloudflare R2, GitHub, HuggingFace Datasets, AWS S3, Private Cold Vault) and distilled TAEDRI + Baltor mechanisms (Chain Fusion, Winner's-Curse Shrinkage, Negative-Twin Nogoods, Sub-Graph Memoization, Fenced Leases + Barren-Loop Guard, and Multi-Plane Representation Expansion).",
+  "parameters": {
+    "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "hash_prefix_len": {"type": "integer_range", "low": 8, "active": 16, "high": 32},
+    "blob_fanout_prefix_len": {"type": "integer_range", "low": 2, "active": 2, "high": 4},
+    "github_max_single_file_mb": {"type": "integer_range", "low": 10, "active": 50, "high": 95},
+    "gdrive_interstitial_threshold_mb": {"type": "integer_range", "low": 25, "active": 100, "high": 100},
+    "high_qps_threshold_rpm": {"type": "integer_range", "low": 10, "active": 60, "high": 600},
+    "bytes_per_mb": {"type": "integer_range", "low": 1048576, "active": 1048576, "high": 1048576},
+    "min_coadoption_count": {"type": "integer_range", "low": 2, "active": 2, "high": 20},
+    "max_subchain_len": {"type": "integer_range", "low": 2, "active": 3, "high": 6},
+    "shrinkage_prior_strength": {"type": "integer_range", "low": 1, "active": 3, "high": 20},
+    "shrinkage_baseline_score": {"type": "integer_range", "low": 25, "active": 50, "high": 75},
+    "breadth_penalty_scale": {"type": "integer_range", "low": 1, "active": 4, "high": 15},
+    "nogood_min_failures": {"type": "integer_range", "low": 2, "active": 3, "high": 20},
+    "nogood_failure_rate_pct": {"type": "integer_range", "low": 50, "active": 80, "high": 100},
+    "barren_noop_circuit_limit": {"type": "integer_range", "low": 2, "active": 5, "high": 50},
+    "duplicate_select_circuit_limit": {"type": "integer_range", "low": 2, "active": 3, "high": 20},
+    "max_representations_per_item": {"type": "integer_range", "low": 3, "active": 8, "high": 20},
+    "min_ablation_lift_pct": {"type": "integer_range", "low": 1, "active": 5, "high": 25},
+    "round_digits": {"type": "integer_range", "low": 2, "active": 2, "high": 4},
+    "two_const": {"type": "integer_range", "low": 2, "active": 2, "high": 2}
+  },
+  "storage_providers": [
+    {
+      "provider_id": "cloudflare_r2",
+      "egress_usd_per_gb": 0.0,
+      "storage_usd_per_gb_mo": 0.015,
+      "allows_public": true,
+      "allows_private": true,
+      "supports_high_qps_public": true,
+      "supports_range_reads": true,
+      "max_single_object_mb": 5120000,
+      "url_template": "https://cas.teleionlabs.com/blobs/sha256/{prefix}/{sha256}"
+    },
+    {
+      "provider_id": "github_raw",
+      "egress_usd_per_gb": 0.0,
+      "storage_usd_per_gb_mo": 0.0,
+      "allows_public": true,
+      "allows_private": false,
+      "supports_high_qps_public": true,
+      "supports_range_reads": false,
+      "max_single_object_mb": 50,
+      "url_template": "https://raw.githubusercontent.com/{org}/{repo}/main/blobs/sha256/{prefix}/{sha256}"
+    },
+    {
+      "provider_id": "huggingface_parquet",
+      "egress_usd_per_gb": 0.0,
+      "storage_usd_per_gb_mo": 0.0,
+      "allows_public": true,
+      "allows_private": false,
+      "supports_high_qps_public": true,
+      "supports_range_reads": true,
+      "max_single_object_mb": 50000,
+      "url_template": "https://huggingface.co/datasets/{org}/{repo}/resolve/main/parquet/{prefix}/{sha256}.parquet"
+    },
+    {
+      "provider_id": "aws_s3_etl",
+      "egress_usd_per_gb": 0.09,
+      "storage_usd_per_gb_mo": 0.023,
+      "allows_public": false,
+      "allows_private": true,
+      "supports_high_qps_public": false,
+      "supports_range_reads": true,
+      "max_single_object_mb": 5120000,
+      "url_template": "s3://teleion-flexible-fabric-cas-558037577736/blobs/sha256/{prefix}/{sha256}"
+    },
+    {
+      "provider_id": "gdrive_private_vault",
+      "egress_usd_per_gb": 0.0,
+      "storage_usd_per_gb_mo": 0.0,
+      "allows_public": false,
+      "allows_private": true,
+      "supports_high_qps_public": false,
+      "supports_range_reads": false,
+      "max_single_object_mb": 5120000,
+      "url_template": "rclone://tamarel-fast/00_TELEION_CAS_VAULT/sha256/{prefix}/{sha256}"
+    }
+  ]
+}
