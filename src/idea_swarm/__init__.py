@@ -23,6 +23,8 @@ from .multi_domain_lab import (
     run_all_multi_domain_experiments,
 )
 from .cloud_pc_kit import CloudPcSwarmKit
+from .tracer import TraceRecorder, TraceSpan, diff_traces, load_trace_jsonl
+from .protocol_index import ProtocolIndex
 
 __all__ = [
     "GridLedger",
@@ -48,4 +50,9 @@ __all__ = [
     "run_20_worker_chaos_swarm_benchmark",
     "run_all_multi_domain_experiments",
     "CloudPcSwarmKit",
+    "TraceRecorder",
+    "TraceSpan",
+    "diff_traces",
+    "load_trace_jsonl",
+    "ProtocolIndex",
 ]

@@ -6,9 +6,12 @@
 - Repository: https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness
 - Structured Org Brain Feed: https://raw.githubusercontent.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/main/graph/items.jsonl
 - Grid Specification: config/mutation_swarm_grid.json
+- Search Protocols & Checklists Grid: config/search_protocols_and_checklists_grid.json
 
 ## Quick Commands
 - Run tests and mechanical AST/naming conformance gates: `PYTHONPATH=src python3 -m pytest -v`
 - Run 3 deepening mutation rounds offline: `PYTHONPATH=src python3 -m idea_swarm.cli --db /tmp/swarm.sqlite run --seeds examples/seed_ideas.json --rounds 3`
 - Recover stale crashed leases after a cold restart: `PYTHONPATH=src python3 -m idea_swarm.cli --db /tmp/swarm.sqlite recover`
 - Auto-expand saturated NodeGrid axes: `PYTHONPATH=src python3 -m idea_swarm.cli expand-grid --axes mutation_rounds worker_concurrency`
+- Query search protocols, meta-harnesses, and checklists: `PYTHONPATH=src python3 -m idea_swarm.cli protocols --query "multi-forge"`
+- Diff two JSONL execution traces deterministically: `PYTHONPATH=src python3 -m idea_swarm.cli trace-diff --baseline /tmp/a.jsonl --candidate /tmp/b.jsonl`

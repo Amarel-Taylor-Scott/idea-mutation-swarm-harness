@@ -1,0 +1,178 @@
+{
+  "schema_id": "urn:universal:grid:search_protocols_and_checklists:v1",
+  "generation": 1,
+  "description": "Grid-governed index of deterministic agent search routines, multi-forge discovery protocols, meta-harness architectures, tracing schemas, and verification checklists.",
+  "parameters": {
+    "trace_hash_prefix_len": {
+      "type": "integer_range",
+      "low": 8,
+      "active": 16,
+      "high": 64
+    },
+    "ms_multiplier": {
+      "type": "integer_range",
+      "low": 1000,
+      "active": 1000,
+      "high": 1000
+    },
+    "default_pace_ms": {
+      "type": "integer_range",
+      "low": 300,
+      "active": 700,
+      "high": 2000
+    },
+    "max_protocol_results": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 12,
+      "high": 50
+    },
+    "min_confidence_usable": {
+      "type": "integer_range",
+      "low": 50,
+      "active": 70,
+      "high": 90
+    }
+  },
+  "search_protocols": [
+    {
+      "id": "protocol-s1-intel-first-paced",
+      "title": "Protocol S1: Intel-First Paced Hybrid Search & Primary-Link Verification",
+      "when_to_use": "Before writing code, choosing libraries, pricing tools, or designing architectures.",
+      "steps": [
+        "Run 2 to 4 paced /ask.json or MCP ask queries spaced 700ms apart (avoid unpaced bursts).",
+        "Replace hyphens with spaces on keyword /items.json?q=... queries so FTS5 does not treat hyphens as NOT exclusions.",
+        "When a high-signal curated topic appears, pull the full topic directly via /items.json?topic=<slug>.",
+        "Call MCP get_bit on top hits to inspect typed attributes (input_types, output_types, license, code_example) and typed connections.",
+        "Follow primary linked URLs (official repos, specs, pricing tables) before acting; never rely solely on short summaries."
+      ],
+      "tags": ["intel", "ask-json", "mcp", "pacing", "primary-source"]
+    },
+    {
+      "id": "protocol-s2-multi-forge-discovery",
+      "title": "Protocol S2: Multi-Forge Open-Source Discovery (GitHub + GitLab + PyPI + HuggingFace + Gov Lakes)",
+      "when_to_use": "When researching new libraries, micro-models, game engines, CAD tools, routers, or public datasets.",
+      "steps": [
+        "Query GitHub with clean 2-3 word queries (avoid heavy OR chains) across BOTH established (>400 stars) and novel emerging (10..400 stars, recently pushed) tiers.",
+        "Query GitLab Public REST API (gitlab.com/api/v4/projects?order_by=star_count) to capture strong non-GitHub Rust, CAD, shader, and engine ecosystems.",
+        "Query PyPI JSON API (pypi.org/pypi/<pkg>/json) for exact live latest versions, license expressions, requires_python, and install commands.",
+        "Query HuggingFace API (huggingface.co/api/models) for compact specialist micro-models (8M..1B), static embeddings, ONNX exports, and monthly download velocity.",
+        "Cross-check official public-domain government & standards bulk lakes (DOE, NREL, eCFR, FHWA, Census, NIST, RFC Editor) before scraping secondary blogs."
+      ],
+      "tags": ["github", "gitlab", "pypi", "huggingface", "multi-forge", "open-data"]
+    },
+    {
+      "id": "protocol-s3-polyglot-cross-locale",
+      "title": "Protocol S3: Polyglot & Multi-Locale Research Routine",
+      "when_to_use": "When English search results are saturated, thin, or biased toward Western marketing SEO.",
+      "steps": [
+        "Translate core technical identifiers into 3-5 technical ecosystems (English, Japanese, Chinese, German, French, Spanish).",
+        "Search native documentation, llms.txt manifests, openapi.json specs, and arXiv preprints alongside GitHub/GitLab.",
+        "Deduplicate canonical URLs and normalize translated findings back into plain English with primary source citations."
+      ],
+      "tags": ["polyglot", "multilingual", "llms-txt", "arxiv", "anti-bias"]
+    },
+    {
+      "id": "protocol-s4-gap-driven-research",
+      "title": "Protocol S4: Gap-Driven Research Loop (/wanted.json + Live Gap Detector)",
+      "when_to_use": "At the start of every autonomous scout or Grok Bot research cycle.",
+      "steps": [
+        "Fetch live unmet demand from /wanted.json and /todo.json, sorting zero-bit gaps and highest asked counts first.",
+        "Run deterministic BEFORE gap probes (top-1 relevance, top-5 must-hit count, token overlap pct) to classify CRITICAL_GAP vs THIN_GAP vs COVERED.",
+        "Focus 100% of research effort on CRITICAL_GAP and zero-bit topics rather than duplicating already covered topics.",
+        "After ingesting verified bits, re-run the exact same probe suite (--phase after) to prove measurable outside-world lift."
+      ],
+      "tags": ["gap-detector", "wanted-json", "before-after", "measurement", "autonomous-research"]
+    },
+    {
+      "id": "protocol-s5-anti-inflation-verification",
+      "title": "Protocol S5: Primary-Source Verification & Duplicate-Evidence Anti-Inflation Protocol",
+      "when_to_use": "Whenever scoring confidence (0-100), synthesizing multi-bot reports, or promoting bits/checkpoints.",
+      "steps": [
+        "Separate five dimensions strictly: relevance, reliability, confidence (0-100), novelty, and applicability.",
+        "Hash underlying measurement/source fingerprints rather than reporter bot IDs so 8 bots echoing 1 measurement never inflate confidence.",
+        "Probe live HTTP 200 on every external URL before publishing; drop dead links and stale claims automatically.",
+        "Require independent maker != checker recomputation from stored artifact files before citing benchmark numbers."
+      ],
+      "tags": ["anti-inflation", "confidence", "verification", "receipts", "independent-check"]
+    }
+  ],
+  "meta_harnesses": [
+    {
+      "id": "meta-harness-h1-memetic-neutral-drift-qd",
+      "title": "Meta-Harness H1: Neutral-Drift Memetic Island-QD Mutator",
+      "problem": "Blind MAP-Elites wastes evals on infeasible cells (0% solvable on hard grids); strict-improvement archives stall on flat p95 latency cliffs; uniform parent sampling dilutes continuous refinement.",
+      "solution": "Combine Multi-Island MAP-Elites + TextGrad-style Multi-Deficit Diagnostic Repair + Elite-Biased Tournament Selection + UCB1/Thompson Adaptive Operator Bandits + Neutral-Drift Plateau Traversal (accept equal fitness when constraint violations strictly shrink).",
+      "tags": ["map-elites", "neutral-drift", "memetic", "thompson", "ucb1", "diagnostic-repair"]
+    },
+    {
+      "id": "meta-harness-h2-cloud-pc-wal-swarm",
+      "title": "Meta-Harness H2: Zero-Dependency Cloud-PC Persistent SQLite WAL Swarm",
+      "problem": "Cloud virtual PCs restrict pip installs, time out long commands, and hibernate ephemeral disks between sessions.",
+      "solution": "Ship pure-stdlib Python/JS core with SQLite WAL task leases, TTL cold-crash reclamation, idempotent round/task keys, bilateral worker message board, short bounded rounds (--rounds 1..4), and mandatory checkpoint sync to an external Org Brain before sleep.",
+      "tags": ["cloud-pc", "sqlite-wal", "crash-recovery", "persistent-swarm", "zero-dependency"]
+    },
+    {
+      "id": "meta-harness-h3-large-writes-tools-micro-executes",
+      "title": "Meta-Harness H3: Frontier Tool-Writer -> Micro-Model + Weight-Space Adapter Runtime",
+      "problem": "Calling frontier models on every routine step is slow and expensive, while raw micro-models hallucinate formats or forget prior skills.",
+      "solution": "Use frontier models offline to author deterministic CLI tools, NodeGrids, BFS verifiers, and non-saturated eval axes; execute 85-95% of live traffic via <10ms Model2Vec/GLiClass semantic routers + llguidance grammar-constrained micro-models + TIES/DARE/KL-bounded Model Soups gated by headroom and SHA-256 mint checks.",
+      "tags": ["micro-model", "weight-space", "semantic-router", "llguidance", "distillation"]
+    },
+    {
+      "id": "meta-harness-h4-execution-trace-replay-audit",
+      "title": "Meta-Harness H4: Cryptographic Execution Tracing, Replay Diffing & Self-Healing Feedback Loop",
+      "problem": "Silent agent regressions, non-deterministic tool flakes, and opaque multi-worker failures cannot be debugged or turned into training data without structured traces.",
+      "solution": "Record append-only JSONL + SQLite execution spans (trace_id, span_id, parent_span_id, input_hash, output_hash, duration_ms, verifier_verdict, receipt_sha256), run deterministic trace diffing across versions, convert every failure span into a regression fixture, and feed verified receipts back to the Org Brain.",
+      "tags": ["tracing", "replay-diff", "audit", "observability", "self-healing"]
+    }
+  ],
+  "verification_checklists": [
+    {
+      "id": "checklist-c1-public-release-and-intel-hygiene",
+      "title": "Checklist C1: Pre-Flight Gate Before Publishing Public Repos or Intel Bits",
+      "checks": [
+        "Zero secrets, API keys, bearer tokens, or private credential files anywhere in tracked files or logs.",
+        "Zero local workstation paths (/home/<user>/), Google Drive URLs, or personal PII.",
+        "Zero em dashes or en dashes; plain-English, verifiable, primary-source-backed prose.",
+        "Zero hardcoded operational magic numbers (ZeroHardcodedValuesAstGate) and zero industry-coupled code filenames (DomainAgnosticNamingGate).",
+        "All unit tests pass cleanly; LICENSE, README.md, llms.txt, and graph/items.jsonl present; every public URL verified HTTP 200."
+      ],
+      "tags": ["pre-flight", "security", "publishing", "ast-gate", "intel"]
+    },
+    {
+      "id": "checklist-c2-weight-space-and-gpu-cu-gate",
+      "title": "Checklist C2: Pre-Train & Post-Merge Gate Before Spending GPU Compute or Minting Checkpoints",
+      "checks": [
+        "Run pre-train headroom check: abort GPU allocation if parent zero-shot accuracy >= 0.85 on target axis.",
+        "Use multi-seed statistical evaluation (never promote from a single lucky seed).",
+        "Run post-merge mint gate: require child_alpha >= 0.05, distinct weights_sha256 vs all ancestors, KL <= 0.25, and 0.00% regression across all prior axes.",
+        "Record exact compute units settled, dataset hash, and independent checker recount before claiming promotion."
+      ],
+      "tags": ["weight-space", "gpu-cu", "headroom-gate", "kl-bound", "model-soup"]
+    },
+    {
+      "id": "checklist-c3-3d-game-and-shader-qa",
+      "title": "Checklist C3: Visual, Physics & Solvability QA Gate for 3D Scenes and Games",
+      "checks": [
+        "Headless Chromium boot with 0 console errors and 0 uncaught page errors.",
+        "Color space integrity: sRGB on albedo/diffuse maps, linear on normal/roughness/metallic/AO maps.",
+        "Post-processing order verified: SSAA -> linear Bloom (calibrated threshold) -> OutputPass (ACES tone mapping) -> FXAA.",
+        "Fixed-timestep physics accumulator with dt clamp and render interpolation; BFS solvability check on every procedural level.",
+        "Accessibility & comfort: WCAG >= 4.5:1 HUD contrast, colorblind-safe redundant cues, and <= 3 Hz flash safety."
+      ],
+      "tags": ["3d-qa", "game-design", "threejs", "bfs-solvability", "accessibility"]
+    },
+    {
+      "id": "checklist-c4-persistent-swarm-and-deploy-chaos",
+      "title": "Checklist C4: Chaos & Resilience Verification Before Promoting Swarms or Edge Services",
+      "checks": [
+        "Verify warm restart, cold process kill, and stale TTL lease reclamation with 0 lost tasks.",
+        "Verify idempotent duplicate submission produces 0 duplicate side effects and 0 duplicate DB rows.",
+        "Verify 429/503 burst backoff jitter, dead-letter queue isolation after max attempts, and 0 SQLite WAL lock errors under concurrency.",
+        "Verify tenant/scope isolation (0 cross-tenant vector or D1 leaks) and record independent post-deploy curl/SHA-256 verification receipts."
+      ],
+      "tags": ["chaos", "wal-recovery", "idempotency", "tenant-isolation", "deploy"]
+    }
+  ]
+}

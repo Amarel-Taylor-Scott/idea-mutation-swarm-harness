@@ -13,11 +13,14 @@ from .persistent_swarm import PersistentSwarmRuntime
 from .evolution_lab import EvolutionLabGrid, SpatialEvolutionExperiment
 from .multi_domain_lab import MultiDomainLabGrid, run_all_multi_domain_experiments
 from .cloud_pc_kit import CloudPcSwarmKit
+from .protocol_index import ProtocolIndex
+from .tracer import diff_traces, load_trace_jsonl
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
 DEFAULT_LAB_GRID = Path(__file__).resolve().parents[2] / "config" / "evolution_lab_grid.json"
 DEFAULT_MULTI_GRID = Path(__file__).resolve().parents[2] / "config" / "multi_domain_experiments_grid.json"
+DEFAULT_PROTO_GRID = Path(__file__).resolve().parents[2] / "config" / "search_protocols_and_checklists_grid.json"
 DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
@@ -55,6 +58,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_cp.add_argument("--multi-grid", type=Path, default=DEFAULT_MULTI_GRID, help="Path to multi_domain_experiments_grid.json.")
     p_cp.add_argument("--workspace", type=Path, default=Path("/tmp/grokbot_cloud_pc_ws"), help="Ephemeral cloud PC workspace.")
     p_cp.add_argument("--offline", action="store_true", help="Use offline fallback topics instead of live /wanted.json.")
+
+    p_pr = sub.add_parser("protocols", help="Search the agent search-protocol, meta-harness, and verification checklist index.")
+    p_pr.add_argument("--proto-grid", type=Path, default=DEFAULT_PROTO_GRID, help="Path to search_protocols_and_checklists_grid.json.")
+    p_pr.add_argument("--query", type=str, default="", help="Optional search query over protocols, harnesses, and checklists.")
+
+    p_td = sub.add_parser("trace-diff", help="Compare two JSONL execution traces deterministically.")
+    p_td.add_argument("--baseline", type=Path, required=True, help="Baseline trace JSONL.")
+    p_td.add_argument("--candidate", type=Path, required=True, help="Candidate trace JSONL.")
     return ap
 
 
@@ -75,6 +86,16 @@ def main(argv: Optional[List[str]] = None) -> int:
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(report, indent=2))
+        return 0
+
+    if args.command == "protocols":
+        pidx = ProtocolIndex.from_file(args.proto_grid)
+        print(json.dumps(pidx.search(args.query), indent=2))
+        return 0
+
+    if args.command == "trace-diff":
+        rep = diff_traces(load_trace_jsonl(args.baseline), load_trace_jsonl(args.candidate))
+        print(json.dumps(rep, indent=2))
         return 0
 
     if args.command == "cloud-pc":

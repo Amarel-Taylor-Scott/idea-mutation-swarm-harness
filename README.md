@@ -54,6 +54,18 @@ Run the zero-dependency Grok Bot / Cloud-PC bilateral Org Brain kit inside any i
 PYTHONPATH=src python3 -m idea_swarm.cli cloud-pc --workspace /tmp/grokbot_cloud_pc_ws
 ```
 
+## Execution Tracing, Deterministic Replay Diff & Protocol Index (`v0.4.0`)
+
+Record cryptographically hashed spans (`input_hash`, `output_hash`, `duration_ms`, `verifier_verdict`, `receipt_sha256`) to append-only JSONL and SQLite WAL via `TraceRecorder`, diff any two runs step-by-step to isolate exact divergence points via `diff_traces`, and query the grid-governed index of search protocols (`S1-S5`), meta-harnesses (`H1-H4`), and verification checklists (`C1-C4`):
+
+```bash
+# Search built-in agent search protocols, meta-harnesses, and verification checklists
+PYTHONPATH=src python3 -m idea_swarm.cli protocols --query "gitlab multi-forge"
+
+# Diff two execution trace JSONL files to pinpoint exact divergence steps
+PYTHONPATH=src python3 -m idea_swarm.cli trace-diff --baseline /tmp/run_a.jsonl --candidate /tmp/run_b.jsonl
+```
+
 ## Run Tests & Conformance Gates
 
 ```bash
