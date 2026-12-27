@@ -14,13 +14,17 @@ from .evolution_lab import EvolutionLabGrid, SpatialEvolutionExperiment
 from .multi_domain_lab import MultiDomainLabGrid, run_all_multi_domain_experiments
 from .cloud_pc_kit import CloudPcSwarmKit
 from .protocol_index import ProtocolIndex
-from .tracer import diff_traces, load_trace_jsonl
+from .tracer import TraceRecorder, diff_traces, load_trace_jsonl
+from .bit_mutator_harness import BitMutatorHarness
+from .user_retrieval import UserRetrievalProfile, UserScopedRetrievalEngine
+from .research_routine_harness import DemandLatticeGapHarvester, ScaleArchitecturePlanner, SiteIndexBandit
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
 DEFAULT_LAB_GRID = Path(__file__).resolve().parents[2] / "config" / "evolution_lab_grid.json"
 DEFAULT_MULTI_GRID = Path(__file__).resolve().parents[2] / "config" / "multi_domain_experiments_grid.json"
 DEFAULT_PROTO_GRID = Path(__file__).resolve().parents[2] / "config" / "search_protocols_and_checklists_grid.json"
+DEFAULT_SCALE_GRID = Path(__file__).resolve().parents[2] / "config" / "scale_1m_and_site_index_grid.json"
 DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
@@ -66,6 +70,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_td = sub.add_parser("trace-diff", help="Compare two JSONL execution traces deterministically.")
     p_td.add_argument("--baseline", type=Path, required=True, help="Baseline trace JSONL.")
     p_td.add_argument("--candidate", type=Path, required=True, help="Candidate trace JSONL.")
+
+    p_mb = sub.add_parser("mutate-bits", help="Diagnose and enrich thin knowledge bits into POST /bits/add patches.")
+    p_mb.add_argument("--scale-grid", type=Path, default=DEFAULT_SCALE_GRID, help="Path to scale_1m_and_site_index_grid.json.")
+    p_mb.add_argument("--input", type=Path, required=True, help="Input JSON or JSONL file of knowledge bits.")
+    p_mb.add_argument("--out", type=Path, default=None, help="Optional output JSON report path.")
+
+    p_sp = sub.add_parser("scale-plan", help="Compute sharded D1/Vectorize capacity plan, Site Index yields, and lattice probe batch.")
+    p_sp.add_argument("--scale-grid", type=Path, default=DEFAULT_SCALE_GRID, help="Path to scale_1m_and_site_index_grid.json.")
+    p_sp.add_argument("--target-bits", type=int, default=None, help="Override target public bit count.")
+    p_sp.add_argument("--probe-seed", type=int, default=0, help="Deterministic seed for demand-lattice sampling.")
+
+    p_us = sub.add_parser("user-search", help="Run trust-zone isolated, profile-aware 5-axis search with federated fallback.")
+    p_us.add_argument("--scale-grid", type=Path, default=DEFAULT_SCALE_GRID, help="Path to scale_1m_and_site_index_grid.json.")
+    p_us.add_argument("--corpus", type=Path, required=True, help="JSON or JSONL corpus of bits.")
+    p_us.add_argument("--query", type=str, required=True, help="Search query string.")
+    p_us.add_argument("--tenant", type=str, default="public", help="Tenant ID for scoped access.")
+    p_us.add_argument("--client", type=str, default=None, help="Optional client namespace ID.")
+    p_us.add_argument("--zones", nargs="+", default=["public_intel"], help="Allowed trust zones.")
+    p_us.add_argument("--domains", nargs="*", default=[], help="Active user domain context tags.")
     return ap
 
 
@@ -96,6 +119,45 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "trace-diff":
         rep = diff_traces(load_trace_jsonl(args.baseline), load_trace_jsonl(args.candidate))
         print(json.dumps(rep, indent=2))
+        return 0
+
+    if args.command == "mutate-bits":
+        raw_txt = args.input.read_text(encoding="utf-8").strip()
+        bits = json.loads(raw_txt) if raw_txt.startswith("[") else [json.loads(ln) for ln in raw_txt.splitlines() if ln.strip()]
+        harness = BitMutatorHarness.from_file(args.scale_grid)
+        rep = harness.batch_mutate(bits)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(rep, indent=2))
+        return 0
+
+    if args.command == "scale-plan":
+        planner = ScaleArchitecturePlanner.from_file(args.scale_grid)
+        harvester = DemandLatticeGapHarvester.from_file(args.scale_grid)
+        bandit = SiteIndexBandit.from_file(args.scale_grid)
+        payload = {
+            "scale_plan": planner.build_plan(target_bits=args.target_bits),
+            "demand_lattice_capacity": harvester.total_lattice_cells(),
+            "sample_probes": harvester.sample_stratified_probes(seed=args.probe_seed)[:5],
+            "top_site_sources": bandit.select_next_sources(count=5),
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    if args.command == "user-search":
+        raw_txt = args.corpus.read_text(encoding="utf-8").strip()
+        corpus = json.loads(raw_txt) if raw_txt.startswith("[") else [json.loads(ln) for ln in raw_txt.splitlines() if ln.strip()]
+        engine = UserScopedRetrievalEngine.from_file(args.scale_grid)
+        prof = UserRetrievalProfile(
+            profile_id=f"cli-{args.tenant}",
+            tenant_id=args.tenant,
+            client_id=args.client,
+            allowed_zones=list(args.zones),
+            active_domains=list(args.domains),
+        )
+        res = engine.search(args.query, corpus, prof)
+        print(json.dumps(res, indent=2))
         return 0
 
     if args.command == "cloud-pc":

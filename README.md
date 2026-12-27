@@ -66,6 +66,21 @@ PYTHONPATH=src python3 -m idea_swarm.cli protocols --query "gitlab multi-forge"
 PYTHONPATH=src python3 -m idea_swarm.cli trace-diff --baseline /tmp/run_a.jsonl --candidate /tmp/run_b.jsonl
 ```
 
+## Continuous Bit Mutator, User-Specific Retrieval, Site Index & 1M+ Scale Planner (`v0.5.0`)
+
+Built on `config/scale_1m_and_site_index_grid.json` (zero hardcoded magic numbers):
+- **`BitMutatorHarness` (`bit_mutator_harness.py`)**: 7-dimension diagnostic audit + non-fabricating enrichment (`asked_as`, hyphen/camelCase `other_names`, grounded typed `attributes`, `labels`, `short`) emitting verified `POST /bits/add` patches and SHA-256 `TraceRecorder` receipts.
+- **`UserScopedRetrievalEngine` (`user_retrieval.py`)**: Hard trust-zone, tenant, and client namespace isolation (zero cross-tenant or cross-client leakage), strict 5-axis scoring (`relevance`, `reliability`, `confidence`, `novelty`, `applicability`), source-fingerprint deduplicated outcome receipt learning (`worked`/`stale`/`broken_link`), and automatic top-3 external Site Index fallback when local match `< 70`.
+- **`SiteIndexBandit` + `DemandLatticeGapHarvester` + `ScaleArchitecturePlanner` (`research_routine_harness.py`)**: UCB1 adaptive source selector across 16 open high-yield APIs/lakes (`1.38M+` estimated bit yield), stratified probing over the `3,773,952`-cell demand lattice without bloating D1, and exact sharded D1 + Vectorize + R2 capacity calculations.
+
+```bash
+# Diagnose and enrich thin knowledge bits into POST /bits/add patches
+PYTHONPATH=src python3 -m idea_swarm.cli mutate-bits --input /tmp/thin_bits.jsonl
+
+# Generate a sharded 1.2M+ public-bit capacity plan, UCB1 source picks, and stratified lattice probes
+PYTHONPATH=src python3 -m idea_swarm.cli scale-plan --target-bits 1200000
+```
+
 ## Run Tests & Conformance Gates
 
 ```bash

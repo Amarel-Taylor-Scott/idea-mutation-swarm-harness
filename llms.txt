@@ -7,6 +7,7 @@
 - Structured Org Brain Feed: https://raw.githubusercontent.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/main/graph/items.jsonl
 - Grid Specification: config/mutation_swarm_grid.json
 - Search Protocols & Checklists Grid: config/search_protocols_and_checklists_grid.json
+- 1M+ Scale, Site Index & User Retrieval Grid: config/scale_1m_and_site_index_grid.json
 
 ## Quick Commands
 - Run tests and mechanical AST/naming conformance gates: `PYTHONPATH=src python3 -m pytest -v`
@@ -15,3 +16,5 @@
 - Auto-expand saturated NodeGrid axes: `PYTHONPATH=src python3 -m idea_swarm.cli expand-grid --axes mutation_rounds worker_concurrency`
 - Query search protocols, meta-harnesses, and checklists: `PYTHONPATH=src python3 -m idea_swarm.cli protocols --query "multi-forge"`
 - Diff two JSONL execution traces deterministically: `PYTHONPATH=src python3 -m idea_swarm.cli trace-diff --baseline /tmp/a.jsonl --candidate /tmp/b.jsonl`
+- Mutate and enrich thin bits into POST /bits/add patches: `PYTHONPATH=src python3 -m idea_swarm.cli mutate-bits --input /tmp/bits.jsonl`
+- Compute 1M+ sharded capacity plan & lattice gap probes: `PYTHONPATH=src python3 -m idea_swarm.cli scale-plan --target-bits 1200000`

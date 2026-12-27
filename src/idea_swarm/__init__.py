@@ -25,6 +25,13 @@ from .multi_domain_lab import (
 from .cloud_pc_kit import CloudPcSwarmKit
 from .tracer import TraceRecorder, TraceSpan, diff_traces, load_trace_jsonl
 from .protocol_index import ProtocolIndex
+from .bit_mutator_harness import BitDiagnosticReport, BitMutatorHarness
+from .user_retrieval import UserRetrievalProfile, UserScopedRetrievalEngine
+from .research_routine_harness import (
+    DemandLatticeGapHarvester,
+    ScaleArchitecturePlanner,
+    SiteIndexBandit,
+)
 
 __all__ = [
     "GridLedger",
@@ -55,4 +62,11 @@ __all__ = [
     "diff_traces",
     "load_trace_jsonl",
     "ProtocolIndex",
+    "BitDiagnosticReport",
+    "BitMutatorHarness",
+    "UserRetrievalProfile",
+    "UserScopedRetrievalEngine",
+    "SiteIndexBandit",
+    "DemandLatticeGapHarvester",
+    "ScaleArchitecturePlanner",
 ]
