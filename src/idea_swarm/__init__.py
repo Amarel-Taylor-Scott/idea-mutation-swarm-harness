@@ -1,4 +1,4 @@
-"""Grid-governed MAP-Elites idea mutation, scenario deepening, and persistent swarm harness."""
+"""Grid-governed MAP-Elites idea mutation, scenario deepening, evolutionary lab, and persistent swarm harness."""
 
 from .grid_runtime import GridLedger, NodeGridRuntime
 from .canonical import canonical_json_bytes, content_sha256, deduplicate_evidence
@@ -7,6 +7,13 @@ from .mutator import IdeaMutator
 from .scenario_engine import ScenarioSimulator
 from .persistent_swarm import PersistentSwarmRuntime
 from .intel_emitter import IntelBitEmitter
+from .evolution_lab import (
+    EvolutionLabGrid,
+    SpatialEvolutionExperiment,
+    SpatialTopologyVerifier,
+    UcbOperatorBandit,
+    diagnostic_guided_mutation,
+)
 
 __all__ = [
     "GridLedger",
@@ -20,4 +27,9 @@ __all__ = [
     "ScenarioSimulator",
     "PersistentSwarmRuntime",
     "IntelBitEmitter",
+    "EvolutionLabGrid",
+    "SpatialEvolutionExperiment",
+    "SpatialTopologyVerifier",
+    "UcbOperatorBandit",
+    "diagnostic_guided_mutation",
 ]

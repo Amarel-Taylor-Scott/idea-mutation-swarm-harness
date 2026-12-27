@@ -10,9 +10,11 @@ from typing import List, Optional
 from .grid_runtime import NodeGridRuntime
 from .intel_emitter import IntelBitEmitter
 from .persistent_swarm import PersistentSwarmRuntime
+from .evolution_lab import EvolutionLabGrid, SpatialEvolutionExperiment
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
+DEFAULT_LAB_GRID = Path(__file__).resolve().parents[2] / "config" / "evolution_lab_grid.json"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -34,6 +36,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp = sub.add_parser("expand-grid", help="Auto-expand saturated NodeGrid boundaries into next generation.")
     p_exp.add_argument("--axes", nargs="*", default=[], help="Observed saturated parameter axis names.")
     p_exp.add_argument("--out", type=Path, default=None, help="Optional file path to write next-generation grid.")
+
+    p_ab = sub.add_parser("ablate", help="Run controlled multi-seed evolutionary paradigm ablation lab.")
+    p_ab.add_argument("--lab-grid", type=Path, default=DEFAULT_LAB_GRID, help="Path to evolution_lab_grid.json.")
+    p_ab.add_argument("--out", type=Path, default=None, help="Optional JSON receipt output path.")
     return ap
 
 
@@ -41,6 +47,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = build_parser()
     args = ap.parse_args(argv)
     grid = NodeGridRuntime.from_file(args.grid)
+
+    if args.command == "ablate":
+        lab_grid = EvolutionLabGrid.from_file(args.lab_grid)
+        exp = SpatialEvolutionExperiment(lab_grid)
+        report = exp.run_ablation_suite()
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report, indent=2))
+        return 0
 
     if args.command == "expand-grid":
         next_grid, expanded = grid.auto_expand_boundaries(args.axes)

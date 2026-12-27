@@ -1,0 +1,158 @@
+{
+  "schema_id": "urn:universal:grid:evolutionary_ablation_lab:v1",
+  "generation": 1,
+  "description": "Configuration settings grid governing controlled head-to-head evolutionary paradigm experiments (random hill-climbing, multi-island FunSearch/OpenEvolve, MAP-Elites QD, and Diagnostic-Feedback + UCB1 Island-QD Hybrid) over BFS-verified spatial topology generation and architecture hardening.",
+  "parameters": {
+    "eval_budget_per_strategy": {
+      "type": "integer_range",
+      "low": 24,
+      "active": 72,
+      "high": 400
+    },
+    "seed_count": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 5,
+      "high": 20
+    },
+    "island_count": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 3,
+      "high": 8
+    },
+    "migration_interval": {
+      "type": "integer_range",
+      "low": 4,
+      "active": 12,
+      "high": 50
+    },
+    "grid_width": {
+      "type": "integer_range",
+      "low": 7,
+      "active": 11,
+      "high": 25
+    },
+    "grid_height": {
+      "type": "integer_range",
+      "low": 7,
+      "active": 11,
+      "high": 25
+    },
+    "target_path_min": {
+      "type": "integer_range",
+      "low": 8,
+      "active": 16,
+      "high": 60
+    },
+    "target_path_max": {
+      "type": "integer_range",
+      "low": 16,
+      "active": 36,
+      "high": 120
+    },
+    "target_open_pct_low": {
+      "type": "integer_range",
+      "low": 30,
+      "active": 44,
+      "high": 65
+    },
+    "target_open_pct_high": {
+      "type": "integer_range",
+      "low": 50,
+      "active": 68,
+      "high": 85
+    },
+    "target_branch_nodes": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 7,
+      "high": 30
+    },
+    "target_risk_reward_pairs": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 5,
+      "high": 20
+    },
+    "initial_wall_pct": {
+      "type": "integer_range",
+      "low": 20,
+      "active": 46,
+      "high": 70
+    },
+    "mutation_step_cells": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 3,
+      "high": 12
+    },
+    "qd_bins_per_axis": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 5,
+      "high": 10
+    },
+    "score_scale_max": {
+      "type": "integer_range",
+      "low": 100,
+      "active": 100,
+      "high": 100
+    },
+    "solvability_weight": {
+      "type": "integer_range",
+      "low": 20,
+      "active": 35,
+      "high": 50
+    },
+    "pacing_path_weight": {
+      "type": "integer_range",
+      "low": 10,
+      "active": 25,
+      "high": 40
+    },
+    "branching_weight": {
+      "type": "integer_range",
+      "low": 10,
+      "active": 20,
+      "high": 40
+    },
+    "risk_reward_weight": {
+      "type": "integer_range",
+      "low": 10,
+      "active": 20,
+      "high": 40
+    },
+    "ucb_exploration_pct": {
+      "type": "integer_range",
+      "low": 50,
+      "active": 140,
+      "high": 300
+    },
+    "base_seed_offset": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 101,
+      "high": 10000
+    }
+  },
+  "strategies": [
+    "random_hillclimb",
+    "island_funsearch",
+    "map_elites_qd",
+    "hybrid_island_qd_diag_ucb"
+  ],
+  "topology_operators": [
+    "carve_corridor",
+    "add_shortcut_loop",
+    "place_hazard_reward_pair",
+    "rebalance_wall_density",
+    "diagnostic_repair"
+  ],
+  "tile_codes": {
+    "open": 0,
+    "wall": 1,
+    "hazard": 2,
+    "reward": 3
+  }
+}

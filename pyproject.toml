@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "idea-mutation-swarm-harness"
-version = "0.1.0"
+version = "0.2.0"
 description = "Grid-governed, zero-dependency MAP-Elites idea mutation engine, branching scenario simulator, and SQLite WAL crash-resilient persistent agent swarm harness."
 readme = "README.md"
 license = {text = "MIT"}

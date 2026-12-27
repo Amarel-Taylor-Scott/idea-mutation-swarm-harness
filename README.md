@@ -20,6 +20,20 @@ PYTHONPATH=src python3 -m idea_swarm.cli \
   --export-intel /tmp/mutated_elites.jsonl
 ```
 
+## Controlled Evolutionary Paradigm Ablation (`v0.2.0`)
+
+Run the built-in 5-seed head-to-head evolutionary paradigm lab (`random_hillclimb`, `island_funsearch`, `map_elites_qd`, and `hybrid_island_qd_diag_ucb` combining Multi-Island MAP-Elites + TextGrad-style Diagnostic Deficit Repair + AFlow-style UCB1 Adaptive Operator Bandits):
+
+```bash
+PYTHONPATH=src python3 -m idea_swarm.cli ablate --out /tmp/ablation_receipt.json
+```
+
+Measured 5-seed results (`72` evaluations per strategy on BFS-verified spatial level topology):
+- `hybrid_island_qd_diag_ucb`: **`100.00`** mean best fitness (`5/5` seeds perfect), **`69.2%`** BFS solvable rate, **`4.4`** QD niches
+- `island_funsearch`: `98.40` mean best fitness, `38.8%` solvable rate, `4.2` QD niches
+- `random_hillclimb`: `80.00` mean best fitness, `34.8%` solvable rate, `3.2` QD niches
+- `map_elites_qd` (blind QD without diagnostic repair): `79.20` mean best fitness, `9.8%` solvable rate, `4.8` QD niches
+
 ## Run Tests & Conformance Gates
 
 ```bash
