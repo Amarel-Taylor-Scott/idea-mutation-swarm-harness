@@ -55,6 +55,7 @@ from .north_star_adapters import (
     TypedObjectSchema,
 )
 from .quality_gates import MutationKillVerifier, ResourceLeakGuard, TraceToRegressionCompiler
+from .cold_lake_and_outcomes import ColdLakeAndBuildKitClient, OutcomeReceiptLearner
 from .usefulness_benchmark import IntelUsefulnessABHarness
 
 __all__ = [

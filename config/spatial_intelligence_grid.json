@@ -1,8 +1,8 @@
 {
   "schema_id": "universal.spatial_intelligence_and_north_star_grid.v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "created_at": "2026-12-27",
-  "description": "Domain-agnostic Configuration Settings Grid governing geo-scoped regional event/hazard/permit/public-record harvesting, TAEDRI DeterministicAdapterSynthesizer, MultiResolutionANNIndex (SimHash LSH + cosine rerank), BoundVerifier, and DeterministicQueryDecomposer.",
+  "description": "Domain-agnostic Configuration Settings Grid governing 24 live public regional event/hazard/permit/fire/311/property-record streams via declarative row_mapping, plus TAEDRI DeterministicAdapterSynthesizer, MultiResolutionANNIndex, BoundVerifier, and DeterministicQueryDecomposer.",
   "parameters": {
     "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
     "hash_prefix_len": {"type": "integer_range", "low": 8, "active": 16, "high": 32},
@@ -144,6 +144,280 @@
       "locality": "Dallas",
       "needs_key": false,
       "license": "open_municipal_data"
+    },
+    {
+      "stream_id": "municipal_permits_philly",
+      "category": "municipal_permits",
+      "provider": "City of Philadelphia Open Data",
+      "endpoint": "https://phl.carto.com/api/v2/sql?q=SELECT%20permitnumber,address,permittype,typeofwork,permitissuedate,status%20FROM%20permits%20ORDER%20BY%20permitissuedate%20DESC%20LIMIT%206",
+      "primary_home": "https://opendataphilly.org/datasets/licenses-and-inspections-building-and-zoning-permits/",
+      "region_code": "US-PA",
+      "locality": "Philadelphia",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "rows_key": "rows",
+        "title_prefix": "Philadelphia Permit",
+        "id_keys": ["permitnumber"],
+        "type_keys": ["permittype", "typeofwork"],
+        "addr_keys": ["address"],
+        "desc_keys": ["typeofwork", "status"],
+        "date_keys": ["permitissuedate"],
+        "extra_keys": ["status", "permittype"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_nola",
+      "category": "municipal_permits",
+      "provider": "City of New Orleans Open Data",
+      "endpoint": "https://data.nola.gov/resource/rcm3-fn58.json?$limit=6",
+      "primary_home": "https://data.nola.gov/Housing-Land-Use-and-Blight/Building-Permits/rcm3-fn58",
+      "region_code": "US-LA",
+      "locality": "New Orleans",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "New Orleans Permit",
+        "id_keys": ["numstring", "code"],
+        "type_keys": ["type", "division"],
+        "addr_keys": ["address"],
+        "desc_keys": ["description", "type"],
+        "date_keys": ["issuedate", "filingdate"],
+        "extra_keys": ["division", "code"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_kc",
+      "category": "municipal_permits",
+      "provider": "Kansas City Open Data",
+      "endpoint": "https://data.kcmo.org/resource/ntw8-aacc.json?$limit=6",
+      "primary_home": "https://data.kcmo.org/Housing/CPD-Permits/ntw8-aacc",
+      "region_code": "US-MO",
+      "locality": "Kansas City",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Kansas City Permit",
+        "id_keys": ["permitnum", "casenumber"],
+        "type_keys": ["permittype", "contractortrade"],
+        "addr_keys": ["originaladdress1", "address"],
+        "desc_keys": ["description", "workclass"],
+        "date_keys": ["issueddate", "applieddate"],
+        "extra_keys": ["contractortrade", "addedsqft"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_cincy",
+      "category": "municipal_permits",
+      "provider": "City of Cincinnati Open Data",
+      "endpoint": "https://data.cincinnati-oh.gov/resource/cfkj-xb9y.json?$limit=6",
+      "primary_home": "https://data.cincinnati-oh.gov/Thriving-Neighborhoods/Cincinnati-Building-Permits/cfkj-xb9y",
+      "region_code": "US-OH",
+      "locality": "Cincinnati",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Cincinnati Permit",
+        "id_keys": ["permitnum"],
+        "type_keys": ["permittype", "workclass"],
+        "addr_keys": ["originaladdress1"],
+        "desc_keys": ["description"],
+        "date_keys": ["issueddate", "applieddate"],
+        "extra_keys": ["originalcity", "statuscurrent"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_mesa",
+      "category": "municipal_permits",
+      "provider": "City of Mesa / Phoenix Metro Open Data",
+      "endpoint": "https://data.mesaaz.gov/resource/dzpk-hxfb.json?$limit=6",
+      "primary_home": "https://data.mesaaz.gov/Community-Development/Building-Permits/dzpk-hxfb",
+      "region_code": "US-AZ",
+      "locality": "Mesa Phoenix Metro",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Mesa Phoenix-Metro Permit",
+        "id_keys": ["permit_number", "rowid"],
+        "type_keys": ["permit_type", "work_class"],
+        "addr_keys": ["property_address", "street_name"],
+        "desc_keys": ["project_description", "permit_type"],
+        "date_keys": ["issued_date", "applied_date"],
+        "extra_keys": ["council_district"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_montgomery",
+      "category": "municipal_permits",
+      "provider": "Montgomery County MD / DC Metro Open Data",
+      "endpoint": "https://data.montgomerycountymd.gov/resource/m88u-pqki.json?$limit=6",
+      "primary_home": "https://data.montgomerycountymd.gov/Licenses-Permits/Commercial-Permits/m88u-pqki",
+      "region_code": "US-MD",
+      "locality": "Montgomery County DC Metro",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Montgomery County Commercial Permit",
+        "id_keys": ["permitno"],
+        "type_keys": ["worktype", "usecode", "status"],
+        "addr_keys": ["stname", "city"],
+        "desc_keys": ["description", "status"],
+        "date_keys": ["issueddate", "addeddate"],
+        "extra_keys": ["city", "zip", "status"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_baton_rouge",
+      "category": "public_property_records",
+      "provider": "City of Baton Rouge Open Data",
+      "endpoint": "https://data.brla.gov/resource/7fq7-8j7r.json?$limit=6",
+      "primary_home": "https://data.brla.gov/Housing-and-Development/EBR-Building-Permits/7fq7-8j7r",
+      "region_code": "US-LA",
+      "locality": "Baton Rouge",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Baton Rouge Permit",
+        "id_keys": ["permitnumber", "permitid"],
+        "type_keys": ["permittype", "designation"],
+        "addr_keys": ["subdivision", "lotnumber"],
+        "desc_keys": ["projectdescription", "permittype"],
+        "date_keys": ["issueddate", "creationdate"],
+        "extra_keys": ["subdivision", "squarefootage"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_sf",
+      "category": "public_property_records",
+      "provider": "San Francisco DBI Open Data",
+      "endpoint": "https://data.sfgov.org/resource/i98e-djp9.json?$limit=6",
+      "primary_home": "https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9",
+      "region_code": "US-CA",
+      "locality": "San Francisco",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "San Francisco Building Permit",
+        "id_keys": ["permit_number"],
+        "type_keys": ["permit_type_definition", "permit_type"],
+        "addr_keys": ["street_name"],
+        "desc_keys": ["description", "permit_type_definition"],
+        "date_keys": ["permit_creation_date", "issued_date"],
+        "extra_keys": ["block", "lot"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_311_nyc",
+      "category": "municipal_311_hazards",
+      "provider": "NYC 311 Open Data",
+      "endpoint": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?$limit=6",
+      "primary_home": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9",
+      "region_code": "US-NY",
+      "locality": "New York City",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "NYC 311 Service Notice",
+        "id_keys": ["unique_key"],
+        "type_keys": ["complaint_type", "agency"],
+        "addr_keys": ["incident_zip", "borough"],
+        "desc_keys": ["descriptor", "complaint_type"],
+        "date_keys": ["created_date"],
+        "extra_keys": ["agency", "incident_zip"],
+        "severity_param": "default_severity_moderate"
+      }
+    },
+    {
+      "stream_id": "municipal_311_chi",
+      "category": "municipal_311_hazards",
+      "provider": "City of Chicago 311 Open Data",
+      "endpoint": "https://data.cityofchicago.org/resource/v6vf-nfxy.json?$limit=6",
+      "primary_home": "https://data.cityofchicago.org/Service-Requests/311-Service-Requests/v6vf-nfxy",
+      "region_code": "US-IL",
+      "locality": "Chicago",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Chicago 311 Notice",
+        "id_keys": ["sr_number"],
+        "type_keys": ["sr_type", "sr_short_code"],
+        "addr_keys": ["street_address", "owner_department"],
+        "desc_keys": ["sr_type", "status"],
+        "date_keys": ["created_date"],
+        "extra_keys": ["owner_department", "status"],
+        "severity_param": "default_severity_moderate"
+      }
+    },
+    {
+      "stream_id": "municipal_fire_911_sea",
+      "category": "fire_incidents",
+      "provider": "Seattle Real-Time Fire 911 Open Data",
+      "endpoint": "https://data.seattle.gov/resource/kzjm-xkqj.json?$limit=6",
+      "primary_home": "https://data.seattle.gov/Public-Safety/Seattle-Real-Time-Fire-911-Calls/kzjm-xkqj",
+      "region_code": "US-WA",
+      "locality": "Seattle",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Seattle Fire 911 Incident",
+        "id_keys": ["incident_number"],
+        "type_keys": ["type"],
+        "addr_keys": ["address"],
+        "desc_keys": ["type", "address"],
+        "date_keys": ["datetime"],
+        "extra_keys": ["latitude", "longitude"],
+        "severity_param": "default_severity_moderate"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_honolulu",
+      "category": "public_property_records",
+      "provider": "City and County of Honolulu Open Data",
+      "endpoint": "https://data.honolulu.gov/resource/4vab-c87q.json?$limit=6",
+      "primary_home": "https://data.honolulu.gov/Housing-and-Development/Building-Permits/4vab-c87q",
+      "region_code": "US-HI",
+      "locality": "Honolulu",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Honolulu Building Permit",
+        "id_keys": ["buildingpermitno"],
+        "type_keys": ["proposeduse", "occupancygroup"],
+        "addr_keys": ["address"],
+        "desc_keys": ["descriptionofwork", "proposeduse"],
+        "date_keys": ["issuedate", "createddate"],
+        "extra_keys": ["acceptedvalue"],
+        "severity_param": "default_severity_informational"
+      }
+    },
+    {
+      "stream_id": "municipal_permits_cambridge",
+      "category": "municipal_permits",
+      "provider": "City of Cambridge / Boston Metro Open Data",
+      "endpoint": "https://data.cambridgema.gov/resource/9qm7-wbdc.json?$limit=6",
+      "primary_home": "https://data.cambridgema.gov/Inspectional-Services/Building-Permits-New-Construction/9qm7-wbdc",
+      "region_code": "US-MA",
+      "locality": "Cambridge Boston Metro",
+      "needs_key": false,
+      "license": "open_municipal_data",
+      "row_mapping": {
+        "title_prefix": "Cambridge Boston-Metro Permit",
+        "id_keys": ["id"],
+        "type_keys": ["status", "board_special_permit"],
+        "addr_keys": ["full_address"],
+        "desc_keys": ["detailed_description_of_work", "status"],
+        "date_keys": ["issue_date", "applicant_submit_date"],
+        "extra_keys": ["status", "latitude", "longitude"],
+        "severity_param": "default_severity_informational"
+      }
     }
   ]
 }

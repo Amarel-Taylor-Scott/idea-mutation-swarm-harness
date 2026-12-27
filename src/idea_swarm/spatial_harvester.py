@@ -210,6 +210,52 @@ class SpatialScopeHarvester:
                 )
                 if len(out) >= cap:
                     break
+        elif isinstance(stream_cfg.get("row_mapping"), dict):
+            mapping = stream_cfg["row_mapping"]
+            rows_key = str(mapping.get("rows_key") or "")
+            raw_rows = payload.get(rows_key) if (rows_key and isinstance(payload, dict)) else payload
+            if isinstance(raw_rows, list):
+                reg = str(stream_cfg.get("region_code") or "US")
+                loc = str(stream_cfg.get("locality") or "Regional")
+                prefix = str(mapping.get("title_prefix") or f"{loc} Record")
+                sev_param = str(mapping.get("severity_param") or "default_severity_informational")
+                sev_val = self.get_param(sev_param) if sev_param in self.params else self.get_param("default_severity_informational")
+
+                def pick_first(row_obj: Dict[str, Any], keys: List[str], fallback: str = "") -> str:
+                    for k in keys:
+                        val = row_obj.get(k)
+                        if val is not None and str(val).strip():
+                            return str(val).strip()
+                    return fallback
+
+                for row in raw_rows[:cap]:
+                    if not isinstance(row, dict):
+                        continue
+                    rid = pick_first(row, list(mapping.get("id_keys") or []), "rec")
+                    rtype = pick_first(row, list(mapping.get("type_keys") or []), cat.replace("_", " "))
+                    raddr = pick_first(row, list(mapping.get("addr_keys") or []), loc)
+                    rdesc = pick_first(row, list(mapping.get("desc_keys") or []), rtype)
+                    rdate = pick_first(row, list(mapping.get("date_keys") or []), "")
+                    extras = {
+                        str(k): str(row.get(k)).strip()
+                        for k in (mapping.get("extra_keys") or [])
+                        if row.get(k) is not None and str(row.get(k)).strip()
+                    }
+                    extras["record_identifier"] = rid
+                    out.append(
+                        self._build_bit(
+                            sid,
+                            cat,
+                            reg,
+                            loc,
+                            f"{prefix} {rid}: {rtype}",
+                            f"{stream_cfg.get('provider') or loc} record {rid} ({rtype}) at {raddr}: {rdesc}.",
+                            home,
+                            sev_val,
+                            rdate,
+                            extras,
+                        )
+                    )
         elif isinstance(payload, list):
             reg = str(stream_cfg.get("region_code") or "US")
             loc = str(stream_cfg.get("locality") or "Municipal")

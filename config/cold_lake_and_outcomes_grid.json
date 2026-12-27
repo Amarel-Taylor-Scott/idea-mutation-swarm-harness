@@ -1,0 +1,21 @@
+{
+  "schema_id": "universal.cold_lake_and_outcome_learning_grid.v1",
+  "version": "1.1.0",
+  "created_at": "2026-12-27",
+  "description": "Domain-agnostic Configuration Settings Grid governing R2 Cold-Lake typed-primitive shard queries, source-fingerprint-deduplicated outcome receipt learning, and 1-call Build Kit retrieval.",
+  "parameters": {
+    "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "hash_prefix_len": {"type": "integer_range", "low": 8, "active": 16, "high": 32},
+    "http_timeout_seconds": {"type": "integer_range", "low": 5, "active": 20, "high": 45},
+    "default_limit": {"type": "integer_range", "low": 5, "active": 20, "high": 60},
+    "max_shards_per_query": {"type": "integer_range", "low": 1, "active": 3, "high": 8},
+    "shrinkage_prior_strength": {"type": "integer_range", "low": 1, "active": 3, "high": 20},
+    "shrinkage_baseline_score": {"type": "integer_range", "low": 25, "active": 50, "high": 75},
+    "round_digits": {"type": "integer_range", "low": 2, "active": 2, "high": 4},
+    "weight_worked": {"type": "integer_range", "low": 80, "active": 100, "high": 100},
+    "weight_partial": {"type": "integer_range", "low": 30, "active": 60, "high": 80},
+    "weight_stale": {"type": "integer_range", "low": 0, "active": 20, "high": 40},
+    "weight_broken_link": {"type": "integer_range", "low": 0, "active": 0, "high": 10}
+  },
+  "allowed_verdicts": ["worked", "partial", "stale", "broken_link"]
+}

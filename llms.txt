@@ -13,6 +13,7 @@
 - Storage & AIMD Compute Autoscaler Grid: config/autoscaler_grid.json
 - Spatial Intelligence & TAEDRI North-Star Grid: config/spatial_intelligence_grid.json
 - Quality Gates & Paired A/B Usefulness Benchmark Grid: config/quality_and_ab_benchmark_grid.json
+- Cold-Lake R2 Shards & Deduplicated Outcome Learning Grid: config/cold_lake_and_outcomes_grid.json
 
 ## Quick Commands
 - Run tests and mechanical AST/naming conformance gates: `PYTHONPATH=src python3 -m pytest -v`

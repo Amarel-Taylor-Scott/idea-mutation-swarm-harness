@@ -114,11 +114,12 @@ Built on `config/autoscaler_grid.json`:
 PYTHONPATH=src python3 -m idea_swarm.cli autoscale-sim --total-bits 15000000
 ```
 
-## Geo-Scoped Regional Intelligence & TAEDRI North-Star Primitives (`v0.9.0` -> `v1.0.0`)
+## Geo-Scoped Regional Intelligence (24 Live Streams) & Cold-Lake / Outcome-Learning (`v1.1.0`)
 
-Built on `config/spatial_intelligence_grid.json`:
-- **`SpatialScopeHarvester` (`spatial_harvester.py`)**: Universal regional intelligence harvester normalizing 11 live free `.gov` & municipal open-data streams (NOAA/NWS severe weather alerts, NASA EONET wildfires & natural events, USGS live earthquakes, OpenFEMA federal disaster declarations, Chicago/NYC/Seattle/Austin/Los Angeles LADBS with APN/Dallas with valuations building permits, and San Francisco fire incidents) into deduplicated, Trust-Zone-safe Org Brain bits.
-- **TAEDRI North-Star Runtime (`north_star_adapters.py`)**: `DeterministicAdapterSynthesizer` (schema-witness + example-verified field bridges with SHA-256 receipts, never eval'd code), `MultiResolutionANNIndex` (SimHash LSH + cosine rerank), `BoundVerifier` (bytecode-bound verifier identity), and `DeterministicQueryDecomposer`.
+Built on `config/spatial_intelligence_grid.json` and `config/cold_lake_and_outcomes_grid.json`:
+- **`SpatialScopeHarvester` (`spatial_harvester.py`)**: Declarative `row_mapping` regional intelligence harvester covering **24 live free `.gov` & municipal open-data streams** across US metros (NOAA/NWS severe weather, NASA EONET wildfires & natural hazards, USGS live earthquakes, OpenFEMA federal disaster declarations, Chicago permits + 311, NYC DOB + 311, San Francisco fire + building permits, Seattle permits + live Fire 911, Austin, Los Angeles LADBS with APN parcels, Dallas with valuations, Philadelphia, New Orleans, Kansas City, Cincinnati, Mesa/Phoenix metro, Montgomery County/DC metro, Baton Rouge, Honolulu, and Cambridge/Boston metro).
+- **`ColdLakeAndBuildKitClient` & `OutcomeReceiptLearner` (`cold_lake_and_outcomes.py`)**: Zero-D1 Cloudflare R2 Cold-Lake shard query client (`/cold-lake.json`), 1-call `/build-kit.json` fetcher (`breaking_changes` + `nogoods` + `code_contracts` + `checklist`), and source-fingerprint-deduplicated outcome receipt learning (`worked`/`partial`/`stale`/`broken_link`) with TAEDRI Winner's-Curse shrinkage.
+- **TAEDRI North-Star Runtime (`north_star_adapters.py`)**: `DeterministicAdapterSynthesizer`, `MultiResolutionANNIndex`, `BoundVerifier`, and `DeterministicQueryDecomposer`.
 
 ```bash
 # Harvest live public regional alerts, disasters, earthquakes, fires, and municipal permits
