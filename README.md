@@ -139,6 +139,14 @@ Built on `config/quality_and_ab_benchmark_grid.json`:
 PYTHONPATH=src python3 -m idea_swarm.cli ab-bench --out /tmp/live_ab_receipt.json
 ```
 
+## Context-Aware Retrieval, Multi-Embedding Spaces & Typed DAG Solutioning (`v1.2.0`)
+
+Built on `config/context_retrieval_and_solutioning_grid.json` (ported from Baltor & TAEDRI retrieval principles):
+- **`PromptContextProfiler` (`context_retrieval_and_solutioning.py`)**: Extracts 5 deterministic context lenses (`intent_mode`, `problem_solution_pairs`, fail-closed `FacetFilter` situation rules, operating profile `jurisdictions`/`stack`/`sector`, and `prompt_preferences`) from any prompt + user profile.
+- **`ContextAwareMultiPlaneRetriever` (`context_retrieval_and_solutioning.py`)**: Scores candidates across **5 strictly separated axes** (`relevance`, `reliability`, `confidence`, `novelty`, `applicability`) so user intent, operating situation, and prompt preferences boost `applicability` and enforce fail-closed facet filters while **never inflating factual `confidence`**.
+- **`EmbeddingSpaceRegistry`**: Content-addressed `space_id` (`model|revision|dims|norm|dist`), fail-closed `require_same_space`, and Matryoshka prefix truncation validation across named channels (`title_intent`, `typed_io_edge`, `refusals_nogoods`, `worked_example`).
+- **`TypedDagRouteSolver`**: Bounded typed `start_types -> target_type` DAG composer with automatic zero-eval `DeterministicAdapterSynthesizer` bridge insertion and SHA-256 `RouteIR` replay receipts.
+
 ## Run Tests & Conformance Gates
 
 ```bash

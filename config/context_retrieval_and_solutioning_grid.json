@@ -1,0 +1,118 @@
+{
+  "schema_id": "universal.context_retrieval_and_solutioning_grid.v1",
+  "version": "1.2.0",
+  "created_at": "2026-12-27",
+  "description": "Domain-agnostic Configuration Settings Grid governing intent, problem-solution, situation, operating-profile, and prompt-preference profiling, fail-closed FacetFilter matching, EmbeddingSpace identity + Matryoshka compatibility, separated 5-axis contextual scoring, and typed DAG RouteIR solutioning.",
+  "parameters": {
+    "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "hash_prefix_len": {"type": "integer_range", "low": 8, "active": 16, "high": 32},
+    "round_digits": {"type": "integer_range", "low": 2, "active": 2, "high": 4},
+    "default_top_k": {"type": "integer_range", "low": 3, "active": 10, "high": 50},
+    "max_route_depth": {"type": "integer_range", "low": 2, "active": 6, "high": 12},
+    "max_route_states": {"type": "integer_range", "low": 16, "active": 256, "high": 2048},
+    "adapter_hop_cost": {"type": "integer_range", "low": 1, "active": 2, "high": 10},
+    "node_base_cost": {"type": "integer_range", "low": 1, "active": 10, "high": 100},
+    "weight_relevance": {"type": "integer_range", "low": 10, "active": 35, "high": 60},
+    "weight_reliability": {"type": "integer_range", "low": 5, "active": 15, "high": 40},
+    "weight_confidence": {"type": "integer_range", "low": 5, "active": 10, "high": 30},
+    "weight_novelty": {"type": "integer_range", "low": 5, "active": 10, "high": 30},
+    "weight_applicability": {"type": "integer_range", "low": 10, "active": 30, "high": 60},
+    "intent_match_bonus": {"type": "integer_range", "low": 10, "active": 30, "high": 50},
+    "problem_solution_bonus": {"type": "integer_range", "low": 10, "active": 25, "high": 45},
+    "situation_prefer_bonus": {"type": "integer_range", "low": 5, "active": 15, "high": 30},
+    "jurisdiction_match_bonus": {"type": "integer_range", "low": 5, "active": 20, "high": 40},
+    "preference_match_bonus": {"type": "integer_range", "low": 5, "active": 15, "high": 30},
+    "base_applicability_floor": {"type": "integer_range", "low": 10, "active": 20, "high": 40},
+    "default_reliability_floor": {"type": "integer_range", "low": 40, "active": 60, "high": 80},
+    "primary_link_reliability_bonus": {"type": "integer_range", "low": 10, "active": 25, "high": 40},
+    "novelty_high_kind_score": {"type": "integer_range", "low": 70, "active": 90, "high": 100},
+    "novelty_standard_score": {"type": "integer_range", "low": 40, "active": 60, "high": 80},
+    "novelty_metric_bonus": {"type": "integer_range", "low": 5, "active": 10, "high": 25},
+    "min_token_len": {"type": "integer_range", "low": 2, "active": 2, "high": 4}
+  },
+  "intent_profiles": {
+    "debug_or_avoid_trap": {
+      "trigger_keywords": ["fix", "error", "bug", "crash", "leak", "locked", "timeout", "503", "429", "oom", "fail", "broken", "nogood", "gotcha", "trap", "why"],
+      "preferred_kinds": ["nogood", "breaking_change", "measurement"],
+      "preferred_planes": ["limitations", "anti_pattern", "input_constraints"]
+    },
+    "build_or_implement": {
+      "trigger_keywords": ["build", "create", "implement", "generate", "render", "setup", "migrate", "upgrade", "example", "code", "api", "signature", "pipeline"],
+      "preferred_kinds": ["breaking_change", "code", "repository", "module"],
+      "preferred_planes": ["typed_edge_contract", "worked_io_example", "canonical_title"]
+    },
+    "audit_or_optimize": {
+      "trigger_keywords": ["audit", "review", "cheaper", "discount", "coupon", "savings", "invoice", "subscription", "renewal", "egress", "cost", "pricing", "compare", "benchmark"],
+      "preferred_kinds": ["protocol", "directory", "measurement", "nogood"],
+      "preferred_planes": ["behavior", "output_guarantees", "canonical_title"]
+    },
+    "monitor_regional": {
+      "trigger_keywords": ["permit", "permits", "fire", "storm", "weather", "earthquake", "fema", "disaster", "311", "parcel", "apn", "zoning", "regional", "local", "metro", "city"],
+      "preferred_kinds": ["event", "protocol", "directory"],
+      "preferred_planes": ["canonical_title", "behavior"]
+    },
+    "compose_typed_graph": {
+      "trigger_keywords": ["compose", "chain", "route", "dag", "adapter", "bridge", "input", "output", "schema", "transform", "workflow", "typed"],
+      "preferred_kinds": ["code", "module", "architecture", "meta-harness"],
+      "preferred_planes": ["typed_edge_contract", "co_usage", "worked_io_example"]
+    }
+  },
+  "problem_solution_pairs": [
+    {"id": "fd_exhaustion", "problem_terms": ["errno", "24", "descriptor", "sqlite3", "leak", "too", "many", "open"], "solution_terms": ["contextmanager", "close", "finally", "resourceleakguard"]},
+    {"id": "fts_hyphen_exclusion", "problem_terms": ["hyphen", "fts5", "match", "exclusion", "not"], "solution_terms": ["quote", "normalize", "spaces", "fts5"]},
+    {"id": "storage_ceiling", "problem_terms": ["10gb", "10", "gb", "limit", "ceiling", "d1", "full", "scale", "1m", "million"], "solution_terms": ["r2", "shard", "warm", "standby", "cold", "lake", "offload"]},
+    {"id": "egress_cost_trap", "problem_terms": ["egress", "s3", "0.09", "cost", "expensive", "bandwidth"], "solution_terms": ["r2", "zero", "github", "huggingface", "mirror"]},
+    {"id": "multi_writer_lock", "problem_terms": ["locked", "concurrent", "race", "zombie", "stale", "worker", "swarm"], "solution_terms": ["wal", "busy_timeout", "immediate", "fencing", "cas", "lease"]},
+    {"id": "confidence_inflation", "problem_terms": ["inflate", "echo", "duplicate", "vote", "bias", "overfit"], "solution_terms": ["fingerprint", "deduplicate", "shrinkage", "empirical", "bayes"]},
+    {"id": "api_migration_break", "problem_terms": ["deprecated", "removed", "upgrade", "v2", "v4", "v8", "r180", "r188", "next15", "breaking"], "solution_terms": ["hdrloader", "model_dump", "init", "lifespan", "select", "group_by", "useactionstate"]},
+    {"id": "recurring_ops_leakage", "problem_terms": ["invoice", "subscription", "renewal", "vendor", "price", "creep", "coupon", "rebate"], "solution_terms": ["audit", "routine", "deduplication", "negotiation", "benchmark"]}
+  ],
+  "situation_facet_rules": {
+    "offline_or_airgapped": {
+      "triggers": ["offline", "airgapped", "local-only", "no network", "zero network", "without network"],
+      "exclude": {"locality": ["api_calling", "external_resources"], "effects": ["network"]},
+      "prefer": {"locality": ["local_machine"]}
+    },
+    "zero_cost_or_no_llm": {
+      "triggers": ["zero cost", "zero llm", "no llm", "free", "deterministic only", "zero model", "$0"],
+      "require": {"execution_mode": ["code_only"]},
+      "prefer": {"cost_class": ["free"], "determinism": ["deterministic"]}
+    },
+    "deterministic_strict": {
+      "triggers": ["deterministic", "reproducible", "ci gate", "strict", "verifiable"],
+      "require": {"determinism": ["deterministic", "seeded"]},
+      "prefer": {"determinism": ["deterministic"]}
+    },
+    "pure_side_effect_free": {
+      "triggers": ["pure", "read-only", "readonly", "no side effects", "safe"],
+      "require": {"effects": ["pure"]}
+    }
+  },
+  "prompt_preference_rules": {
+    "prefer_code_examples": ["example", "snippet", "code", "import", "usage", "runnable", "signature"],
+    "prefer_primary_sources": ["official", "docs", "primary", "source", "verified", "gov"],
+    "prefer_permissive_oss": ["mit", "apache", "cc0", "open source", "oss", "self-hosted"],
+    "prefer_concise_checklist": ["checklist", "steps", "quick", "concise", "summary", "kit"],
+    "prefer_low_latency": ["fast", "low latency", "millisecond", "edge", "zero d1", "cached"]
+  },
+  "closed_facet_vocabularies": {
+    "execution_mode": ["code_only", "hybrid", "model_led"],
+    "determinism": ["deterministic", "seeded", "stochastic"],
+    "locality": ["local_machine", "api_calling", "external_resources"],
+    "effects": ["pure", "reads_fs", "writes_fs", "network", "spawns_process"],
+    "cost_class": ["free", "cheap", "metered", "expensive"]
+  },
+  "known_jurisdictions": [
+    "seattle", "austin", "los angeles", "dallas", "chicago", "new york", "nyc",
+    "san francisco", "philadelphia", "new orleans", "kansas city", "cincinnati",
+    "mesa", "phoenix", "montgomery", "baton rouge", "honolulu", "cambridge", "boston",
+    "us-wa", "us-tx", "us-ca", "us-il", "us-ny", "us-pa", "us-la", "us-mo", "us-oh", "us-az", "us-md", "us-hi", "us-ma"
+  ],
+  "high_novelty_kinds": ["breaking_change", "nogood", "measurement", "event"],
+  "embedding_channels": [
+    "title_intent",
+    "typed_io_edge",
+    "refusals_nogoods",
+    "worked_example"
+  ]
+}

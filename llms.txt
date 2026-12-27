@@ -14,6 +14,7 @@
 - Spatial Intelligence & TAEDRI North-Star Grid: config/spatial_intelligence_grid.json
 - Quality Gates & Paired A/B Usefulness Benchmark Grid: config/quality_and_ab_benchmark_grid.json
 - Cold-Lake R2 Shards & Deduplicated Outcome Learning Grid: config/cold_lake_and_outcomes_grid.json
+- Context-Aware Intent/Problem-Solution Retrieval, EmbeddingSpace & Typed DAG Solver Grid: config/context_retrieval_and_solutioning_grid.json
 
 ## Quick Commands
 - Run tests and mechanical AST/naming conformance gates: `PYTHONPATH=src python3 -m pytest -v`

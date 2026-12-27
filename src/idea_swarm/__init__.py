@@ -56,6 +56,14 @@ from .north_star_adapters import (
 )
 from .quality_gates import MutationKillVerifier, ResourceLeakGuard, TraceToRegressionCompiler
 from .cold_lake_and_outcomes import ColdLakeAndBuildKitClient, OutcomeReceiptLearner
+from .context_retrieval_and_solutioning import (
+    ContextAwareMultiPlaneRetriever,
+    EmbeddingSpace,
+    EmbeddingSpaceRegistry,
+    FacetFilter,
+    PromptContextProfiler,
+    TypedDagRouteSolver,
+)
 from .usefulness_benchmark import IntelUsefulnessABHarness
 
 __all__ = [
