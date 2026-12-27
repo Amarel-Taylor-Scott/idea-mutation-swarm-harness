@@ -18,6 +18,7 @@ from .tracer import TraceRecorder, diff_traces, load_trace_jsonl
 from .bit_mutator_harness import BitMutatorHarness
 from .user_retrieval import UserRetrievalProfile, UserScopedRetrievalEngine
 from .research_routine_harness import DemandLatticeGapHarvester, ScaleArchitecturePlanner, SiteIndexBandit
+from .sparse_cascade_and_sharding import BeyondTenGbShardedRouter, SparseLatticeCascadeEngine
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
@@ -25,6 +26,7 @@ DEFAULT_LAB_GRID = Path(__file__).resolve().parents[2] / "config" / "evolution_l
 DEFAULT_MULTI_GRID = Path(__file__).resolve().parents[2] / "config" / "multi_domain_experiments_grid.json"
 DEFAULT_PROTO_GRID = Path(__file__).resolve().parents[2] / "config" / "search_protocols_and_checklists_grid.json"
 DEFAULT_SCALE_GRID = Path(__file__).resolve().parents[2] / "config" / "scale_1m_and_site_index_grid.json"
+DEFAULT_SHARD_GRID = Path(__file__).resolve().parents[2] / "config" / "sparse_cascade_and_sharding_grid.json"
 DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
@@ -89,6 +91,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_us.add_argument("--client", type=str, default=None, help="Optional client namespace ID.")
     p_us.add_argument("--zones", nargs="+", default=["public_intel"], help="Allowed trust zones.")
     p_us.add_argument("--domains", nargs="*", default=[], help="Active user domain context tags.")
+
+    p_cp2 = sub.add_parser("cascade-plan", help="Compute 3.77M sparse lattice compression and beyond-10GB D1+R2 sharding projections.")
+    p_cp2.add_argument("--shard-grid", type=Path, default=DEFAULT_SHARD_GRID, help="Path to sparse_cascade_and_sharding_grid.json.")
+    p_cp2.add_argument("--targets", nargs="+", type=int, default=[1000000, 3773952, 10000000, 50000000], help="Bit count milestones to project.")
+
+    p_sr = sub.add_parser("shard-route", help="Route a query to bounded D1 shards and Vectorize indexes.")
+    p_sr.add_argument("--shard-grid", type=Path, default=DEFAULT_SHARD_GRID, help="Path to sparse_cascade_and_sharding_grid.json.")
+    p_sr.add_argument("--query", type=str, required=True, help="Query string to route.")
     return ap
 
 
@@ -158,6 +168,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
         res = engine.search(args.query, corpus, prof)
         print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "cascade-plan":
+        casc = SparseLatticeCascadeEngine.from_file(args.shard_grid)
+        router = BeyondTenGbShardedRouter.from_file(args.shard_grid)
+        print(json.dumps({
+            "lattice_compression": casc.compression_report(),
+            "beyond_10gb_projections": router.project_scale_tiers(args.targets),
+        }, indent=2))
+        return 0
+
+    if args.command == "shard-route":
+        router = BeyondTenGbShardedRouter.from_file(args.shard_grid)
+        print(json.dumps({"query": args.query, "target_shards": router.route_query_shards(args.query)}, indent=2))
         return 0
 
     if args.command == "cloud-pc":

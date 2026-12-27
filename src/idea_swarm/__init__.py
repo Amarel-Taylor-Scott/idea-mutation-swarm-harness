@@ -32,6 +32,10 @@ from .research_routine_harness import (
     ScaleArchitecturePlanner,
     SiteIndexBandit,
 )
+from .sparse_cascade_and_sharding import (
+    BeyondTenGbShardedRouter,
+    SparseLatticeCascadeEngine,
+)
 
 __all__ = [
     "GridLedger",
@@ -69,4 +73,6 @@ __all__ = [
     "SiteIndexBandit",
     "DemandLatticeGapHarvester",
     "ScaleArchitecturePlanner",
+    "SparseLatticeCascadeEngine",
+    "BeyondTenGbShardedRouter",
 ]

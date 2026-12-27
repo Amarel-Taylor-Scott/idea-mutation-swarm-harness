@@ -1,0 +1,66 @@
+{
+  "schema_id": "universal.sparse_cascade_and_sharding_grid.v1",
+  "version": "1.0.0",
+  "created_at": "2026-12-27",
+  "description": "Domain-agnostic Configuration Settings Grid for sparse 4-layer lattice cascade factorization (3.77M cells -> ~2K-4K canonical + delta bits) and horizontal beyond-10GB D1 + R2 Hot/Cold Split + Multi-Vectorize sharding.",
+  "parameters": {
+    "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "usable_floor": {"type": "integer_range", "low": 50, "active": 70, "high": 85},
+    "measured_prod_raw_bytes_per_bit": {"type": "integer_range", "low": 2048, "active": 8924, "high": 32768},
+    "slim_d1_index_bytes_per_bit": {"type": "integer_range", "low": 512, "active": 1200, "high": 4096},
+    "d1_hard_limit_mb": {"type": "integer_range", "low": 10240, "active": 10240, "high": 10240},
+    "d1_safe_utilization_pct": {"type": "integer_range", "low": 40, "active": 65, "high": 85},
+    "d1_max_databases_per_account": {"type": "integer_range", "low": 1000, "active": 50000, "high": 50000},
+    "d1_included_storage_gb": {"type": "integer_range", "low": 5, "active": 250, "high": 1000},
+    "d1_overage_cents_per_gb_mo": {"type": "integer_range", "low": 25, "active": 75, "high": 200},
+    "r2_cents_per_10gb_mo": {"type": "integer_range", "low": 10, "active": 15, "high": 30},
+    "vectorize_max_vectors_per_index": {"type": "integer_range", "low": 500000, "active": 5000000, "high": 5000000},
+    "vectorize_safe_utilization_pct": {"type": "integer_range", "low": 50, "active": 80, "high": 95},
+    "fanout_max_shards_open_query": {"type": "integer_range", "low": 1, "active": 3, "high": 8},
+    "hash_prefix_len": {"type": "integer_range", "low": 8, "active": 16, "high": 32},
+    "bytes_per_mb": {"type": "integer_range", "low": 1048576, "active": 1048576, "high": 1048576},
+    "mb_per_gb": {"type": "integer_range", "low": 1024, "active": 1024, "high": 1024},
+    "cents_per_dollar": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "ten_gb_unit": {"type": "integer_range", "low": 10, "active": 10, "high": 10},
+    "archetype_count": {"type": "integer_range", "low": 1, "active": 24, "high": 200},
+    "jurisdiction_count": {"type": "integer_range", "low": 1, "active": 52, "high": 500},
+    "total_slot_count": {"type": "integer_range", "low": 1, "active": 18, "high": 100},
+    "jurisdiction_varying_slot_count": {"type": "integer_range", "low": 1, "active": 6, "high": 50},
+    "epistemic_probe_count": {"type": "integer_range", "low": 1, "active": 14, "high": 100},
+    "runtime_channel_count": {"type": "integer_range", "low": 1, "active": 3, "high": 20},
+    "runtime_confidence_band_count": {"type": "integer_range", "low": 1, "active": 4, "high": 20},
+    "sparse_intersection_delta_budget": {"type": "integer_range", "low": 100, "active": 2000, "high": 50000},
+    "layer_base_confidence": {"type": "integer_range", "low": 20, "active": 45, "high": 70},
+    "layer_archetype_boost": {"type": "integer_range", "low": 5, "active": 18, "high": 35},
+    "layer_jurisdiction_boost": {"type": "integer_range", "low": 5, "active": 17, "high": 35},
+    "layer_intersection_boost": {"type": "integer_range", "low": 5, "active": 14, "high": 30},
+    "layer_tenant_override_boost": {"type": "integer_range", "low": 5, "active": 12, "high": 25},
+    "round_digits": {"type": "integer_range", "low": 2, "active": 2, "high": 4},
+    "short_preview_chars": {"type": "integer_range", "low": 80, "active": 180, "high": 300}
+  },
+  "jurisdiction_varying_slots": [
+    "entity_incorporation",
+    "licensing_and_registrations",
+    "permits_and_inspections",
+    "insurance_and_bonding",
+    "payroll_and_prevailing_wage",
+    "safety_osha_and_incidents"
+  ],
+  "d1_shards": [
+    {"shard_id": "shard_00_packages", "binding": "INTEL_D1_SHARD_00", "vector_index": "VEC_SHARD_CODE", "topics": ["pypi", "npm", "crates", "golang", "packages", "api", "contracts"]},
+    {"shard_id": "shard_01_code_forges", "binding": "INTEL_D1_SHARD_01", "vector_index": "VEC_SHARD_CODE", "topics": ["github", "gitlab", "repos", "skills", "harnesses", "swarms", "shaders"]},
+    {"shard_id": "shard_02_gov_rules", "binding": "INTEL_D1_SHARD_02", "vector_index": "VEC_SHARD_RULES", "topics": ["ecfr", "regulations", "permits", "licensing", "osha", "dot", "epa", "compliance"]},
+    {"shard_id": "shard_03_market_ops", "binding": "INTEL_D1_SHARD_03", "vector_index": "VEC_SHARD_MARKET", "topics": ["pricing", "wages", "rates", "insurance", "payroll", "vendors", "benchmarks"]},
+    {"shard_id": "shard_04_ai_models", "binding": "INTEL_D1_SHARD_04", "vector_index": "VEC_SHARD_SCIENCE", "topics": ["models", "adapters", "lora", "weight-space", "routers", "onnx", "datasets"]},
+    {"shard_id": "shard_05_science_cad", "binding": "INTEL_D1_SHARD_05", "vector_index": "VEC_SHARD_SCIENCE", "topics": ["cad", "bim", "simulation", "arxiv", "openalex", "physics", "engineering"]},
+    {"shard_id": "shard_06_creative_3d", "binding": "INTEL_D1_SHARD_06", "vector_index": "VEC_SHARD_CREATIVE", "topics": ["game-design", "game-engines", "three", "hdri", "pbr", "textures", "audio"]},
+    {"shard_id": "shard_07_meta_general", "binding": "INTEL_D1_SHARD_07", "vector_index": "VEC_SHARD_GENERAL", "topics": ["directories", "protocols", "checklists", "meta", "general", "feeds"]}
+  ],
+  "hot_d1_fields": [
+    "id", "title", "short", "kind", "topic", "level", "at", "link",
+    "asked_as", "other_names", "labels", "categories", "r2_body_sha256"
+  ],
+  "cold_r2_fields": [
+    "text", "example", "example_lang", "attributes", "connections", "in_languages", "raw_artifact"
+  ]
+}

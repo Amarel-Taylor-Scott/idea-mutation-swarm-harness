@@ -81,6 +81,17 @@ PYTHONPATH=src python3 -m idea_swarm.cli mutate-bits --input /tmp/thin_bits.json
 PYTHONPATH=src python3 -m idea_swarm.cli scale-plan --target-bits 1200000
 ```
 
+## Sparse 3.77M Cascade Factorization & Beyond-10GB Sharded D1+R2 Architecture (`v0.6.0`)
+
+Built on `config/sparse_cascade_and_sharding_grid.json` using live measured production byte overhead (`8,924 B/bit` on `teleion-flexible-fabric-ledger`):
+- **`SparseLatticeCascadeEngine` (`sparse_cascade_and_sharding.py`)**: Losslessly collapses the `3,773,952`-cell lattice (`24 x 52 x 18 x 14 x 3 x 4`) by **1,359x** into `2,776` canonical + sparse delta bits (`776` core cascade bits + `2,000` sparse `(archetype, jurisdiction, slot)` deltas) resolved across 4 layers (`Universal -> Archetype -> Jurisdiction -> Sparse Delta + Private Tenant`) with lazy cache-on-miss escalation when `< 70`.
+- **`BeyondTenGbShardedRouter` (`sparse_cascade_and_sharding.py`)**: Splits heavy bodies/examples/edges into immutable content-addressed Cloudflare R2 objects (`cas/bits/<sha256>.json`), shrinking hot D1 index storage by `~7.4x` (`8,924 B -> ~1,200 B/bit`), and routes bits/queries across 8 to 64 domain-partitioned D1 shards (`10 GB` each) + multi-Vectorize indexes cleanly to `10M-50M+` bits.
+
+```bash
+# Compute 3.77M lattice compression and beyond-10GB D1+R2+Vectorize scaling tiers (1M to 50M bits)
+PYTHONPATH=src python3 -m idea_swarm.cli cascade-plan
+```
+
 ## Run Tests & Conformance Gates
 
 ```bash
