@@ -1,0 +1,306 @@
+{
+  "schema_id": "urn:universal:grid:idea_mutation_swarm_harness:v1",
+  "generation": 1,
+  "description": "Multi-dimensional NodeGrid governing MAP-Elites idea mutation, branching scenario simulation, contextual 5-axis scoring, duplicate-evidence anti-inflation, boundary auto-expansion, and persistent SQLite WAL swarm orchestration.",
+  "ledger_states": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "active_ledger_state": "verified",
+  "parameters": {
+    "mutation_rounds": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 3,
+      "high": 12
+    },
+    "mutations_per_seed": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 4,
+      "high": 12
+    },
+    "max_depth_rung": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 4,
+      "high": 8
+    },
+    "novelty_bins": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 5,
+      "high": 10
+    },
+    "resilience_bins": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 5,
+      "high": 10
+    },
+    "scenario_branch_factor": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 4,
+      "high": 10
+    },
+    "scenario_bfs_depth": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 2,
+      "high": 5
+    },
+    "worker_concurrency": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 6,
+      "high": 32
+    },
+    "lease_ttl_seconds": {
+      "type": "integer_range",
+      "low": 5,
+      "active": 30,
+      "high": 300
+    },
+    "max_task_attempts": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 3,
+      "high": 10
+    },
+    "confidence_scale_max": {
+      "type": "integer_range",
+      "low": 100,
+      "active": 100,
+      "high": 100
+    },
+    "evidence_base_confidence": {
+      "type": "integer_range",
+      "low": 40,
+      "active": 55,
+      "high": 80
+    },
+    "independent_source_bonus": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 8,
+      "high": 20
+    },
+    "max_independent_bonus_cap": {
+      "type": "integer_range",
+      "low": 15,
+      "active": 36,
+      "high": 45
+    },
+    "stress_pass_bonus": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 5,
+      "high": 15
+    },
+    "depth_bonus_per_rung": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 6,
+      "high": 15
+    },
+    "novelty_jaccard_weight": {
+      "type": "integer_range",
+      "low": 30,
+      "active": 65,
+      "high": 90
+    },
+    "novelty_operator_bonus": {
+      "type": "integer_range",
+      "low": 5,
+      "active": 25,
+      "high": 40
+    },
+    "boundary_expansion_factor_pct": {
+      "type": "integer_range",
+      "low": 125,
+      "active": 150,
+      "high": 250
+    },
+    "receipt_hash_prefix_len": {
+      "type": "integer_range",
+      "low": 8,
+      "active": 16,
+      "high": 64
+    },
+    "intel_title_max_chars": {
+      "type": "integer_range",
+      "low": 80,
+      "active": 135,
+      "high": 140
+    },
+    "intel_text_max_chars": {
+      "type": "integer_range",
+      "low": 400,
+      "active": 1120,
+      "high": 1180
+    },
+    "intel_short_max_chars": {
+      "type": "integer_range",
+      "low": 100,
+      "active": 185,
+      "high": 220
+    },
+    "intel_min_level": {
+      "type": "integer_range",
+      "low": 60,
+      "active": 72,
+      "high": 90
+    },
+    "intel_max_level": {
+      "type": "integer_range",
+      "low": 85,
+      "active": 95,
+      "high": 98
+    },
+    "intel_export_limit": {
+      "type": "integer_range",
+      "low": 5,
+      "active": 40,
+      "high": 200
+    },
+    "sqlite_busy_timeout_ms": {
+      "type": "integer_range",
+      "low": 1000,
+      "active": 5000,
+      "high": 30000
+    },
+    "enable_boundary_auto_expand": {
+      "type": "boolean",
+      "active": true
+    },
+    "enable_anti_inflation_guard": {
+      "type": "boolean",
+      "active": true
+    },
+    "selector_mode": {
+      "type": "choice",
+      "values": [
+        "map_elites_diverse",
+        "pareto_frontier",
+        "depth_first_deepen"
+      ],
+      "active": "map_elites_diverse"
+    }
+  },
+  "constraints": [
+    "evidence_base_confidence + max_independent_bonus_cap <= confidence_scale_max",
+    "intel_min_level < intel_max_level",
+    "mutations_per_seed >= 2"
+  ],
+  "operators": [
+    {
+      "id": "decompose_layers",
+      "label": "Layer Decomposition",
+      "summary": "Split an idea into explicit data, control, verification, and recovery layers with typed input/output contracts.",
+      "depth_delta": 1,
+      "novelty_boost": 10
+    },
+    {
+      "id": "invert_assumptions",
+      "label": "Constraint Inversion",
+      "summary": "Flip core assumptions (centralized vs edge, synchronous vs durable queue, large model vs distilled micro-model).",
+      "depth_delta": 1,
+      "novelty_boost": 22
+    },
+    {
+      "id": "cross_pollinate",
+      "label": "Cross-Niche Hybridization",
+      "summary": "Combine mechanisms from two distinct high-performing archive champions into a composite architecture.",
+      "depth_delta": 1,
+      "novelty_boost": 26
+    },
+    {
+      "id": "stress_scenario_inject",
+      "label": "Adversarial Situation Hardening",
+      "summary": "Harden the idea against burst traffic, stale locks, cold crashes, duplicate evidence, and budget exhaustion.",
+      "depth_delta": 1,
+      "novelty_boost": 14
+    },
+    {
+      "id": "deepen_concrete_spec",
+      "label": "Concrete Spec & Gate Deepening",
+      "summary": "Advance the concept one specification rung deeper toward schemas, invariants, deterministic verifiers, and receipts.",
+      "depth_delta": 1,
+      "novelty_boost": 12
+    },
+    {
+      "id": "micro_model_distill",
+      "label": "Micro-Model & Weight-Space Distillation",
+      "summary": "Attach a compact specialist micro-model, LoRA/TIES/DARE adapter merge plan, sub-10ms semantic router, and large-model tool-writer loop.",
+      "depth_delta": 1,
+      "novelty_boost": 18
+    }
+  ],
+  "depth_rungs": [
+    "L0_seed_hypothesis",
+    "L1_layered_architecture",
+    "L2_typed_contract_and_grid",
+    "L3_adversarial_verifier_and_recovery",
+    "L4_micro_model_and_weight_space_loop"
+  ],
+  "scenario_regimes": [
+    {
+      "id": "burst_overload",
+      "label": "Burst Concurrency Spike",
+      "hazard": "10x request spike triggering 429/503 retries and queue backpressure",
+      "required_controls": ["bounded_queue", "idempotency_key", "backoff_jitter"]
+    },
+    {
+      "id": "cold_crash_mid_flight",
+      "label": "Cold Process Crash & Lease Expiry",
+      "hazard": "Worker dies mid-mutation leaving orphaned locks and partial writes",
+      "required_controls": ["wal_persistence", "lease_ttl_reclaim", "atomic_receipt"]
+    },
+    {
+      "id": "duplicate_evidence_echo",
+      "label": "Duplicate Evidence Inflation Attack",
+      "hazard": "Multiple workers echo the same underlying measurement hoping to inflate confidence",
+      "required_controls": ["source_fingerprint_dedup", "independent_source_cap"]
+    },
+    {
+      "id": "schema_and_contract_drift",
+      "label": "Upstream Schema & API Drift",
+      "hazard": "Upstream payload keys or edge labels shift silently during unattended runs",
+      "required_controls": ["typed_io_contract", "fail_closed_gate", "dead_letter_queue"]
+    },
+    {
+      "id": "budget_and_latency_ceiling",
+      "label": "Tight Cost & Sub-50ms Latency Ceiling",
+      "hazard": "Frontier model calls blow unit-cost budget under high volume",
+      "required_controls": ["semantic_router_cascade", "micro_model_adapter", "headroom_gate"]
+    },
+    {
+      "id": "multi_writer_race",
+      "label": "Concurrent Multi-Writer Contention",
+      "hazard": "Parallel workers write colliding records or archive cells simultaneously",
+      "required_controls": ["sqlite_wal_lock", "optimistic_compare_and_swap", "canonical_hash"]
+    }
+  ],
+  "worker_roles": [
+    "scout_ingestor",
+    "idea_mutator",
+    "scenario_redteamer",
+    "deterministic_verifier",
+    "micro_model_distiller",
+    "intel_publisher"
+  ],
+  "scoring_weights": {
+    "relevance": 20,
+    "reliability": 25,
+    "confidence": 20,
+    "novelty": 15,
+    "applicability": 20
+  },
+  "scoring_divisor": 100
+}

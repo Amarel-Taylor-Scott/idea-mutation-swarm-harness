@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idea-mutation-swarm-harness"
+version = "0.1.0"
+description = "Grid-governed, zero-dependency MAP-Elites idea mutation engine, branching scenario simulator, and SQLite WAL crash-resilient persistent agent swarm harness."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+idea-swarm = "idea_swarm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

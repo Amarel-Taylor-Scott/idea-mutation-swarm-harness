@@ -1,0 +1,54 @@
+[
+  {
+    "node_id": "seed-hybrid-router-cascade",
+    "title": "Two-Stage Semantic Router Cascade with Micro-Model Distillation",
+    "thesis": "Dispatch routine requests through exact deterministic rules and static embedding routers into compact local micro-models while escalating only novel misses to frontier models.",
+    "depth_rung": 0,
+    "controls": ["semantic_router_cascade", "bounded_queue"],
+    "components": ["static_embedding_index", "calibrated_confidence_gate"],
+    "verification_gates": ["latency_budget_check"],
+    "evidence": [
+      {"source_uri": "bench://router-v1/cpu-latency", "metric_key": "p95_ms", "measured_value": "7.4", "claim": "Static embedding dispatch completes under 10ms on CPU"}
+    ],
+    "tags": ["semantic-router", "micro-model", "cascade"]
+  },
+  {
+    "node_id": "seed-weight-space-adapter-pool",
+    "title": "Programmatic Weight-Space Adapter Algebra with Headroom Gate",
+    "thesis": "Maintain a SHA-256-versioned library of compact task adapters composed on demand via DARE-TIES and KL-bounded Model Soups only after pre-train headroom verification.",
+    "depth_rung": 0,
+    "controls": ["headroom_gate", "micro_model_adapter"],
+    "components": ["adapter_registry", "kl_divergence_auditor"],
+    "verification_gates": ["pretrain_headroom_check"],
+    "evidence": [
+      {"source_uri": "bench://soup-v21/zero-forgetting", "metric_key": "forgetting_pct", "measured_value": "0.00", "claim": "KL-bounded soup preserved prior task accuracy"}
+    ],
+    "tags": ["weight-space", "adapter-merge", "headroom-gate"]
+  },
+  {
+    "node_id": "seed-persistent-wal-swarm",
+    "title": "Crash-Resilient Persistent Multi-Worker Swarm with Bilateral Message Board",
+    "thesis": "Coordinate autonomous scout, mutator, verifier, and publisher workers through a SQLite WAL durable queue with TTL lease reclamation and idempotent receipts.",
+    "depth_rung": 0,
+    "controls": ["wal_persistence", "lease_ttl_reclaim", "idempotency_key"],
+    "components": ["durable_lease_queue", "bilateral_message_board"],
+    "verification_gates": ["cold_restart_replay_check"],
+    "evidence": [
+      {"source_uri": "bench://wal-swarm/cold-crash", "metric_key": "lost_tasks", "measured_value": "0", "claim": "Stale leases reclaimed cleanly after simulated worker crash"}
+    ],
+    "tags": ["persistent-swarm", "sqlite-wal", "durable-execution"]
+  },
+  {
+    "node_id": "seed-bfs-neuro-symbolic-verifier",
+    "title": "Bounded-BFS Graph Planner with Deterministic Constraint Verifiers",
+    "thesis": "Replace single-shot generation with bounded breadth-first search over typed state graphs pruned continuously by AST, schema, and solver verifiers.",
+    "depth_rung": 0,
+    "controls": ["typed_io_contract", "fail_closed_gate"],
+    "components": ["typed_state_graph", "deterministic_pruner"],
+    "verification_gates": ["reachability_proof_check"],
+    "evidence": [
+      {"source_uri": "bench://bfs-planner/typed-dag", "metric_key": "invalid_plans", "measured_value": "0", "claim": "Fail-closed constraint pruning eliminated invalid trajectories"}
+    ],
+    "tags": ["bfs-search", "neuro-symbolic", "verifier-harness"]
+  }
+]

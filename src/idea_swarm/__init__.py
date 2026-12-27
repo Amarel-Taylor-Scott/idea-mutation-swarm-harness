@@ -1,0 +1,23 @@
+"""Grid-governed MAP-Elites idea mutation, scenario deepening, and persistent swarm harness."""
+
+from .grid_runtime import GridLedger, NodeGridRuntime
+from .canonical import canonical_json_bytes, content_sha256, deduplicate_evidence
+from .archive import IdeaNode, MapElitesArchive
+from .mutator import IdeaMutator
+from .scenario_engine import ScenarioSimulator
+from .persistent_swarm import PersistentSwarmRuntime
+from .intel_emitter import IntelBitEmitter
+
+__all__ = [
+    "GridLedger",
+    "NodeGridRuntime",
+    "canonical_json_bytes",
+    "content_sha256",
+    "deduplicate_evidence",
+    "IdeaNode",
+    "MapElitesArchive",
+    "IdeaMutator",
+    "ScenarioSimulator",
+    "PersistentSwarmRuntime",
+    "IntelBitEmitter",
+]

@@ -1,0 +1,80 @@
+"""Command-line interface for idea-mutation-swarm-harness."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import List, Optional
+
+from .grid_runtime import NodeGridRuntime
+from .intel_emitter import IntelBitEmitter
+from .persistent_swarm import PersistentSwarmRuntime
+
+
+DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description="Grid-governed MAP-Elites idea mutation and persistent swarm harness.")
+    ap.add_argument("--grid", type=Path, default=DEFAULT_GRID, help="Path to NodeGrid JSON specification.")
+    ap.add_argument("--db", type=Path, default=Path("swarm_state.sqlite"), help="Path to SQLite WAL swarm state database.")
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    p_run = sub.add_parser("run", help="Ingest seed ideas and execute persistent mutation rounds.")
+    p_run.add_argument("--seeds", type=Path, required=True, help="JSON list of seed ideas.")
+    p_run.add_argument("--rounds", type=int, default=None, help="Override mutation rounds within NodeGrid bounds.")
+    p_run.add_argument("--export-intel", type=Path, default=None, help="Optional output JSONL path for Org Brain bits.")
+    p_run.add_argument("--source-link", type=str, default="https://intel.teleionlabs.com/own", help="Source link for emitted bits.")
+    p_run.add_argument("--topic", type=str, default="mutated-system-designs", help="Topic slug for emitted bits.")
+
+    sub.add_parser("recover", help="Reclaim stale crashed worker leases from SQLite WAL.")
+    sub.add_parser("status", help="Inspect current persistent swarm queue and MAP-Elites archive coverage.")
+
+    p_exp = sub.add_parser("expand-grid", help="Auto-expand saturated NodeGrid boundaries into next generation.")
+    p_exp.add_argument("--axes", nargs="*", default=[], help="Observed saturated parameter axis names.")
+    p_exp.add_argument("--out", type=Path, default=None, help="Optional file path to write next-generation grid.")
+    return ap
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    ap = build_parser()
+    args = ap.parse_args(argv)
+    grid = NodeGridRuntime.from_file(args.grid)
+
+    if args.command == "expand-grid":
+        next_grid, expanded = grid.auto_expand_boundaries(args.axes)
+        payload = {
+            "previous_generation": grid.generation,
+            "next_generation": next_grid.generation,
+            "expanded_axes": expanded,
+            "ledger_state": next_grid.ledger.state,
+            "cell_fingerprint": next_grid.cell_fingerprint(),
+        }
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(next_grid.spec, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    swarm = PersistentSwarmRuntime(args.db, grid)
+    if args.command == "recover":
+        print(json.dumps(swarm.recover_stale_leases(), indent=2))
+        return 0
+    if args.command == "status":
+        print(json.dumps({"archive": swarm.archive.coverage_summary(), "queue": swarm.queue_status()}, indent=2))
+        return 0
+    if args.command == "run":
+        seeds = json.loads(args.seeds.read_text(encoding="utf-8"))
+        swarm.ingest_seeds(seeds)
+        report = swarm.run_persistent_rounds(rounds=args.rounds)
+        if args.export_intel:
+            emitter = IntelBitEmitter(grid, source_link=args.source_link)
+            report["exported_intel_bits"] = emitter.export_jsonl(swarm.archive, args.export_intel, topic=args.topic)
+        print(json.dumps(report, indent=2))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
