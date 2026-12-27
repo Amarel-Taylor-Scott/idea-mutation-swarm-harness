@@ -1,0 +1,105 @@
+{
+  "schema_id": "universal.spatial_intelligence_and_north_star_grid.v1",
+  "version": "1.0.0",
+  "created_at": "2026-12-27",
+  "description": "Domain-agnostic Configuration Settings Grid governing geo-scoped regional event/hazard/permit/public-record harvesting, TAEDRI DeterministicAdapterSynthesizer, MultiResolutionANNIndex (SimHash LSH + cosine rerank), BoundVerifier, and DeterministicQueryDecomposer.",
+  "parameters": {
+    "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "hash_prefix_len": {"type": "integer_range", "low": 8, "active": 16, "high": 32},
+    "http_timeout_seconds": {"type": "integer_range", "low": 5, "active": 15, "high": 45},
+    "max_events_per_stream": {"type": "integer_range", "low": 2, "active": 8, "high": 50},
+    "default_severity_extreme": {"type": "integer_range", "low": 85, "active": 95, "high": 100},
+    "default_severity_severe": {"type": "integer_range", "low": 70, "active": 82, "high": 94},
+    "default_severity_moderate": {"type": "integer_range", "low": 40, "active": 60, "high": 79},
+    "default_severity_informational": {"type": "integer_range", "low": 15, "active": 35, "high": 55},
+    "default_bit_confidence": {"type": "integer_range", "low": 70, "active": 92, "high": 98},
+    "lsh_hash_bits": {"type": "integer_range", "low": 4, "active": 12, "high": 32},
+    "lsh_num_tables": {"type": "integer_range", "low": 1, "active": 4, "high": 12},
+    "ann_default_top_k": {"type": "integer_range", "low": 1, "active": 5, "high": 50},
+    "ann_candidate_multiplier": {"type": "integer_range", "low": 2, "active": 4, "high": 12},
+    "max_subqueries": {"type": "integer_range", "low": 2, "active": 5, "high": 12},
+    "min_subquery_tokens": {"type": "integer_range", "low": 1, "active": 2, "high": 5},
+    "witness_int_val": {"type": "integer_range", "low": 1, "active": 7, "high": 99},
+    "round_digits": {"type": "integer_range", "low": 2, "active": 4, "high": 6},
+    "title_max_chars": {"type": "integer_range", "low": 60, "active": 132, "high": 160},
+    "text_max_chars": {"type": "integer_range", "low": 200, "active": 950, "high": 1200},
+    "short_max_chars": {"type": "integer_range", "low": 80, "active": 180, "high": 220},
+    "mag_scale_factor": {"type": "integer_range", "low": 5, "active": 15, "high": 25},
+    "mag_base_severity": {"type": "integer_range", "low": 10, "active": 20, "high": 40},
+    "lsh_prime_a": {"type": "integer_range", "low": 13, "active": 31, "high": 127},
+    "lsh_prime_b": {"type": "integer_range", "low": 7, "active": 17, "high": 97},
+    "lsh_mod": {"type": "integer_range", "low": 64, "active": 997, "high": 4093},
+    "lsh_half_mod": {"type": "integer_range", "low": 32, "active": 498, "high": 2046}
+  },
+  "public_spatial_streams": [
+    {
+      "stream_id": "nws_weather_alerts",
+      "category": "weather_alerts",
+      "provider": "NOAA National Weather Service",
+      "endpoint": "https://api.weather.gov/alerts/active?status=actual&severity=Extreme,Severe",
+      "primary_home": "https://www.weather.gov/",
+      "needs_key": false,
+      "license": "us_public_domain"
+    },
+    {
+      "stream_id": "nasa_eonet_events",
+      "category": "natural_disasters",
+      "provider": "NASA EONET v3",
+      "endpoint": "https://eonet.gsfc.nasa.gov/api/v3/events?limit=8&status=open",
+      "primary_home": "https://eonet.gsfc.nasa.gov/",
+      "needs_key": false,
+      "license": "us_public_domain"
+    },
+    {
+      "stream_id": "usgs_seismic_events",
+      "category": "seismic_events",
+      "provider": "USGS Earthquake Hazards",
+      "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&minmagnitude=2.5&limit=8",
+      "primary_home": "https://earthquake.usgs.gov/",
+      "needs_key": false,
+      "license": "us_public_domain"
+    },
+    {
+      "stream_id": "openfema_disasters",
+      "category": "disaster_declarations",
+      "provider": "OpenFEMA Declarations v2",
+      "endpoint": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$top=8&$orderby=declarationDate%20desc",
+      "primary_home": "https://www.fema.gov/disaster/declarations",
+      "needs_key": false,
+      "license": "us_public_domain"
+    },
+    {
+      "stream_id": "municipal_permits_chi",
+      "category": "municipal_permits",
+      "provider": "City of Chicago Open Data",
+      "endpoint": "https://data.cityofchicago.org/resource/ydr8-5enu.json?$limit=6&$order=issue_date%20DESC",
+      "primary_home": "https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu",
+      "region_code": "US-IL",
+      "locality": "Chicago",
+      "needs_key": false,
+      "license": "open_municipal_data"
+    },
+    {
+      "stream_id": "municipal_permits_nyc",
+      "category": "municipal_permits",
+      "provider": "NYC Open Data DOB",
+      "endpoint": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?$limit=6",
+      "primary_home": "https://data.cityofnewyork.us/Housing-Development/DOB-NOW-Build-Approved-Permits/rbx6-tga4",
+      "region_code": "US-NY",
+      "locality": "New York City",
+      "needs_key": false,
+      "license": "open_municipal_data"
+    },
+    {
+      "stream_id": "municipal_fire_sf",
+      "category": "fire_incidents",
+      "provider": "San Francisco Open Data",
+      "endpoint": "https://data.sfgov.org/resource/wr8u-xric.json?$limit=6",
+      "primary_home": "https://data.sfgov.org/Public-Safety/Fire-Incidents/wr8u-xric",
+      "region_code": "US-CA",
+      "locality": "San Francisco",
+      "needs_key": false,
+      "license": "open_municipal_data"
+    }
+  ]
+}

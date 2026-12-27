@@ -114,6 +114,17 @@ Built on `config/autoscaler_grid.json`:
 PYTHONPATH=src python3 -m idea_swarm.cli autoscale-sim --total-bits 15000000
 ```
 
+## Geo-Scoped Regional Intelligence & TAEDRI North-Star Primitives (`v0.9.0`)
+
+Built on `config/spatial_intelligence_grid.json`:
+- **`SpatialScopeHarvester` (`spatial_harvester.py`)**: Universal regional intelligence harvester normalizing live free `.gov` & municipal open-data streams (NOAA/NWS severe weather alerts, NASA EONET wildfires & natural events, USGS live earthquakes, OpenFEMA federal disaster declarations, Chicago/NYC building permits, San Francisco fire incidents) into deduplicated, Trust-Zone-safe Org Brain bits.
+- **TAEDRI North-Star Runtime (`north_star_adapters.py`)**: `DeterministicAdapterSynthesizer` (schema-witness + example-verified field bridges with SHA-256 receipts, never eval'd code), `MultiResolutionANNIndex` (SimHash LSH + cosine rerank), `BoundVerifier` (bytecode-bound verifier identity), and `DeterministicQueryDecomposer`.
+
+```bash
+# Harvest live public regional alerts, disasters, earthquakes, fires, and municipal permits
+PYTHONPATH=src python3 -m idea_swarm.cli harvest-geo --out /tmp/live_regional_bits.jsonl
+```
+
 ## Run Tests & Conformance Gates
 
 ```bash

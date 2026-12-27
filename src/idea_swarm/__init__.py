@@ -46,6 +46,14 @@ from .taedri_baltor_mechanisms import (
     WinnersCurseShrinkageEstimator,
 )
 from .autoscaler import AimdSwarmWorkerAutoscaler, ShardSlot, WarmPoolShardAutoscaler
+from .spatial_harvester import SpatialScopeHarvester
+from .north_star_adapters import (
+    BoundVerifier,
+    DeterministicAdapterSynthesizer,
+    DeterministicQueryDecomposer,
+    MultiResolutionANNIndex,
+    TypedObjectSchema,
+)
 
 __all__ = [
     "GridLedger",
@@ -96,4 +104,10 @@ __all__ = [
     "ShardSlot",
     "WarmPoolShardAutoscaler",
     "AimdSwarmWorkerAutoscaler",
+    "SpatialScopeHarvester",
+    "TypedObjectSchema",
+    "DeterministicAdapterSynthesizer",
+    "MultiResolutionANNIndex",
+    "BoundVerifier",
+    "DeterministicQueryDecomposer",
 ]

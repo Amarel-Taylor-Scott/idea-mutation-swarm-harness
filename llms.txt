@@ -11,6 +11,7 @@
 - Sparse 3.77M Cascade & Beyond-10GB Sharding Grid: config/sparse_cascade_and_sharding_grid.json
 - Federated Multi-Mirror Storage & Distilled TAEDRI/Baltor Grid: config/federated_storage_and_taedri_grid.json
 - Storage & AIMD Compute Autoscaler Grid: config/autoscaler_grid.json
+- Spatial Intelligence & TAEDRI North-Star Grid: config/spatial_intelligence_grid.json
 
 ## Quick Commands
 - Run tests and mechanical AST/naming conformance gates: `PYTHONPATH=src python3 -m pytest -v`
@@ -24,3 +25,4 @@
 - Compute 3.77M sparse cascade compression & beyond-10GB D1+R2 scaling projections: `PYTHONPATH=src python3 -m idea_swarm.cli cascade-plan`
 - Plan content-addressed multi-mirror storage placement: `PYTHONPATH=src python3 -m idea_swarm.cli storage-route --artifact-id demo --visibility public --format parquet --size-mb 120 --rpm 200`
 - Simulate 0 -> 15M bit warm-pool shard autoscaling and AIMD burst backpressure: `PYTHONPATH=src python3 -m idea_swarm.cli autoscale-sim --total-bits 15000000`
+- Harvest live regional alerts, wildfires, disasters, earthquakes, and municipal permits: `PYTHONPATH=src python3 -m idea_swarm.cli harvest-geo --out /tmp/geo_bits.jsonl`

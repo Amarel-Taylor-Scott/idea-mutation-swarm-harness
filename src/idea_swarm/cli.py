@@ -21,6 +21,8 @@ from .research_routine_harness import DemandLatticeGapHarvester, ScaleArchitectu
 from .sparse_cascade_and_sharding import BeyondTenGbShardedRouter, SparseLatticeCascadeEngine
 from .federated_storage import FederatedStorageRouter
 from .autoscaler import AimdSwarmWorkerAutoscaler, WarmPoolShardAutoscaler
+from .spatial_harvester import SpatialScopeHarvester
+from .north_star_adapters import DeterministicQueryDecomposer
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
@@ -31,6 +33,7 @@ DEFAULT_SCALE_GRID = Path(__file__).resolve().parents[2] / "config" / "scale_1m_
 DEFAULT_SHARD_GRID = Path(__file__).resolve().parents[2] / "config" / "sparse_cascade_and_sharding_grid.json"
 DEFAULT_FED_GRID = Path(__file__).resolve().parents[2] / "config" / "federated_storage_and_taedri_grid.json"
 DEFAULT_AUTO_GRID = Path(__file__).resolve().parents[2] / "config" / "autoscaler_grid.json"
+DEFAULT_SPATIAL_GRID = Path(__file__).resolve().parents[2] / "config" / "spatial_intelligence_grid.json"
 DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
@@ -115,6 +118,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_as = sub.add_parser("autoscale-sim", help="Simulate zero-downtime D1/Vectorize warm-pool shard rotation and AIMD worker backpressure.")
     p_as.add_argument("--auto-grid", type=Path, default=DEFAULT_AUTO_GRID, help="Path to autoscaler_grid.json.")
     p_as.add_argument("--total-bits", type=int, default=15000000, help="Total public bits to simulate ingesting.")
+
+    p_sh = sub.add_parser("harvest-geo", help="Harvest live public regional weather, fire, disaster, seismic, and municipal permit streams.")
+    p_sh.add_argument("--spatial-grid", type=Path, default=DEFAULT_SPATIAL_GRID, help="Path to spatial_intelligence_grid.json.")
+    p_sh.add_argument("--out", type=Path, default=None, help="Optional output JSONL path.")
+
+    p_dq = sub.add_parser("decompose-query", help="Decompose a compound question into sub-queries using TAEDRI DeterministicQueryDecomposer.")
+    p_dq.add_argument("--spatial-grid", type=Path, default=DEFAULT_SPATIAL_GRID, help="Path to spatial_intelligence_grid.json.")
+    p_dq.add_argument("--query", type=str, required=True, help="Compound query string.")
     return ap
 
 
@@ -229,6 +240,20 @@ def main(argv: Optional[List[str]] = None) -> int:
             w_auto.step(queue_depth=4000, p95_latency_ms=280, error_rate_pct=0.0, daily_spend_cents=3000),
         ]
         print(json.dumps({"storage_autoscale": s_auto.summary(), "aimd_trace": aimd_trace}, indent=2))
+        return 0
+
+    if args.command == "harvest-geo":
+        harv = SpatialScopeHarvester.from_file(args.spatial_grid)
+        res = harv.harvest_live()
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text("\n".join(json.dumps(b, ensure_ascii=False) for b in res["bits"]) + "\n", encoding="utf-8")
+        print(json.dumps({"total_bits": res["total_bits"], "streams": res["streams"]}, indent=2))
+        return 0
+
+    if args.command == "decompose-query":
+        dec = DeterministicQueryDecomposer(json.loads(args.spatial_grid.read_text(encoding="utf-8")))
+        print(json.dumps({"query": args.query, "subqueries": dec.decompose(args.query)}, indent=2))
         return 0
 
     if args.command == "cloud-pc":
