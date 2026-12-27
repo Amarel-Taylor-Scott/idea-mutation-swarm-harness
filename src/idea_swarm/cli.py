@@ -20,6 +20,7 @@ from .user_retrieval import UserRetrievalProfile, UserScopedRetrievalEngine
 from .research_routine_harness import DemandLatticeGapHarvester, ScaleArchitecturePlanner, SiteIndexBandit
 from .sparse_cascade_and_sharding import BeyondTenGbShardedRouter, SparseLatticeCascadeEngine
 from .federated_storage import FederatedStorageRouter
+from .autoscaler import AimdSwarmWorkerAutoscaler, WarmPoolShardAutoscaler
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
@@ -29,6 +30,7 @@ DEFAULT_PROTO_GRID = Path(__file__).resolve().parents[2] / "config" / "search_pr
 DEFAULT_SCALE_GRID = Path(__file__).resolve().parents[2] / "config" / "scale_1m_and_site_index_grid.json"
 DEFAULT_SHARD_GRID = Path(__file__).resolve().parents[2] / "config" / "sparse_cascade_and_sharding_grid.json"
 DEFAULT_FED_GRID = Path(__file__).resolve().parents[2] / "config" / "federated_storage_and_taedri_grid.json"
+DEFAULT_AUTO_GRID = Path(__file__).resolve().parents[2] / "config" / "autoscaler_grid.json"
 DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
@@ -109,6 +111,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_st.add_argument("--format", type=str, default="jsonl", help="Artifact format (jsonl, parquet, sqlite, blob).")
     p_st.add_argument("--size-mb", type=float, default=1.0, help="Estimated artifact size in MiB.")
     p_st.add_argument("--rpm", type=int, default=100, help="Expected requests per minute.")
+
+    p_as = sub.add_parser("autoscale-sim", help="Simulate zero-downtime D1/Vectorize warm-pool shard rotation and AIMD worker backpressure.")
+    p_as.add_argument("--auto-grid", type=Path, default=DEFAULT_AUTO_GRID, help="Path to autoscaler_grid.json.")
+    p_as.add_argument("--total-bits", type=int, default=15000000, help="Total public bits to simulate ingesting.")
     return ap
 
 
@@ -205,6 +211,24 @@ def main(argv: Optional[List[str]] = None) -> int:
             expected_rpm=args.rpm,
         )
         print(json.dumps(manifest.to_dict(), indent=2))
+        return 0
+
+    if args.command == "autoscale-sim":
+        s_auto = WarmPoolShardAutoscaler.from_file(args.auto_grid)
+        w_auto = AimdSwarmWorkerAutoscaler.from_file(args.auto_grid)
+        step_size = max(1, args.total_bits // 20)
+        rem = args.total_bits
+        while rem > 0:
+            take = min(rem, step_size)
+            s_auto.ingest_public_batch(take)
+            rem -= take
+        aimd_trace = [
+            w_auto.step(queue_depth=1500, p95_latency_ms=300, error_rate_pct=0.0, daily_spend_cents=50),
+            w_auto.step(queue_depth=2500, p95_latency_ms=350, error_rate_pct=0.0, daily_spend_cents=150),
+            w_auto.step(queue_depth=2500, p95_latency_ms=2100, error_rate_pct=6.0, daily_spend_cents=150),
+            w_auto.step(queue_depth=4000, p95_latency_ms=280, error_rate_pct=0.0, daily_spend_cents=3000),
+        ]
+        print(json.dumps({"storage_autoscale": s_auto.summary(), "aimd_trace": aimd_trace}, indent=2))
         return 0
 
     if args.command == "cloud-pc":

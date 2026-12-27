@@ -45,6 +45,7 @@ from .taedri_baltor_mechanisms import (
     SubgraphMemoizationCache,
     WinnersCurseShrinkageEstimator,
 )
+from .autoscaler import AimdSwarmWorkerAutoscaler, ShardSlot, WarmPoolShardAutoscaler
 
 __all__ = [
     "GridLedger",
@@ -92,4 +93,7 @@ __all__ = [
     "SubgraphMemoizationCache",
     "FencedLeaseAndBarrenLoopGuard",
     "DeterministicRepresentationExpander",
+    "ShardSlot",
+    "WarmPoolShardAutoscaler",
+    "AimdSwarmWorkerAutoscaler",
 ]

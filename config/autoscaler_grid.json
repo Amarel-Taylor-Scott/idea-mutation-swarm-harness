@@ -1,0 +1,43 @@
+{
+  "schema_id": "universal.autoscaler_control_plane_grid.v1",
+  "version": "1.0.0",
+  "created_at": "2026-12-27",
+  "description": "Domain-agnostic Configuration Settings Grid governing Cloudflare D1/Vectorize warm-pool shard autoscaling, whale-tenant cellular isolation, AIMD worker concurrency & pacing backpressure, multi-tier compute burst routing, and hard spend ceilings.",
+  "parameters": {
+    "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "d1_hard_limit_mb": {"type": "integer_range", "low": 10240, "active": 10240, "high": 10240},
+    "shard_seal_watermark_pct": {"type": "integer_range", "low": 50, "active": 65, "high": 85},
+    "vectorize_hard_limit_vectors": {"type": "integer_range", "low": 5000000, "active": 5000000, "high": 5000000},
+    "vectorize_seal_watermark_pct": {"type": "integer_range", "low": 60, "active": 80, "high": 92},
+    "slim_hot_d1_bytes_per_bit": {"type": "integer_range", "low": 512, "active": 1200, "high": 4096},
+    "bytes_per_mb": {"type": "integer_range", "low": 1048576, "active": 1048576, "high": 1048576},
+    "initial_warm_standby_shards": {"type": "integer_range", "low": 1, "active": 3, "high": 16},
+    "min_warm_standby_shards": {"type": "integer_range", "low": 1, "active": 2, "high": 8},
+    "replenish_batch_shards": {"type": "integer_range", "low": 1, "active": 2, "high": 8},
+    "max_total_d1_shards": {"type": "integer_range", "low": 4, "active": 64, "high": 500},
+    "whale_tenant_evict_bits": {"type": "integer_range", "low": 25000, "active": 100000, "high": 1000000},
+    "min_workers": {"type": "integer_range", "low": 1, "active": 1, "high": 4},
+    "max_local_workers": {"type": "integer_range", "low": 2, "active": 8, "high": 32},
+    "max_free_ci_workers": {"type": "integer_range", "low": 4, "active": 20, "high": 60},
+    "max_cloud_spot_workers": {"type": "integer_range", "low": 8, "active": 64, "high": 256},
+    "queue_items_per_worker_target": {"type": "integer_range", "low": 10, "active": 50, "high": 500},
+    "healthy_p95_ms_max": {"type": "integer_range", "low": 200, "active": 600, "high": 2000},
+    "degraded_p95_ms_trigger": {"type": "integer_range", "low": 800, "active": 1500, "high": 5000},
+    "degraded_error_rate_pct": {"type": "integer_range", "low": 1, "active": 2, "high": 15},
+    "min_pace_ms": {"type": "integer_range", "low": 150, "active": 250, "high": 1000},
+    "default_pace_ms": {"type": "integer_range", "low": 400, "active": 750, "high": 3000},
+    "max_pace_ms": {"type": "integer_range", "low": 2000, "active": 8000, "high": 30000},
+    "pace_additive_decrease_ms": {"type": "integer_range", "low": 25, "active": 100, "high": 500},
+    "additive_worker_step": {"type": "integer_range", "low": 1, "active": 2, "high": 8},
+    "multiplicative_backoff_factor": {"type": "integer_range", "low": 2, "active": 2, "high": 4},
+    "daily_cloud_budget_cents": {"type": "integer_range", "low": 500, "active": 2500, "high": 10000},
+    "budget_warning_pct": {"type": "integer_range", "low": 50, "active": 80, "high": 95},
+    "round_digits": {"type": "integer_range", "low": 2, "active": 2, "high": 4}
+  },
+  "compute_burst_tiers": [
+    {"tier_id": "tier_0_cloudflare_edge", "kind": "edge_worker_cron", "cost_profile": "included_credits", "autoscales_natively": true},
+    {"tier_id": "tier_1_local_systemd", "kind": "local_worker_pool", "cost_profile": "zero_marginal", "autoscales_natively": false},
+    {"tier_id": "tier_2_github_actions_matrix", "kind": "ephemeral_ci_runners", "cost_profile": "free_public_runners", "autoscales_natively": true},
+    {"tier_id": "tier_3_aws_fargate_spot", "kind": "cloud_spot_containers", "cost_profile": "aws_credits_budget_gated", "autoscales_natively": true}
+  ]
+}

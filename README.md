@@ -103,6 +103,17 @@ Built on `config/federated_storage_and_taedri_grid.json`:
 PYTHONPATH=src python3 -m idea_swarm.cli storage-route --artifact-id public-lake-v1 --visibility public --format parquet --size-mb 120 --rpm 200
 ```
 
+## Zero-Downtime Storage & AIMD Compute Autoscaling (`v0.8.0`)
+
+Built on `config/autoscaler_grid.json`:
+- **`WarmPoolShardAutoscaler` (`autoscaler.py`)**: Maintains pre-bound `warm_standby` D1 shards (empty D1 DBs cost `$0`), atomically seals active shards readonly at `65%` of 10 GB (`80%` of 5M for Vectorize), promotes a warm standby in zero deploy cycles with zero write loss, emits replenishment provisioning orders when standby drops `< 2`, and auto-evicts whale tenants (`>= 100K` bits) onto dedicated cellular D1 databases.
+- **`AimdSwarmWorkerAutoscaler` (`autoscaler.py`)**: Closed-loop TCP-style AIMD concurrency & pacing controller scaling across `local -> GitHub Actions matrix -> AWS Fargate Spot`, halving workers & doubling spacing immediately on `429`/`503` or `p95 >= 1500 ms` spikes, and hard-blocking paid cloud burst tiers when daily spend hits the configured ceiling.
+
+```bash
+# Simulate 0 -> 15M public bits with zero-downtime shard/Vectorize rotation and AIMD burst backpressure
+PYTHONPATH=src python3 -m idea_swarm.cli autoscale-sim --total-bits 15000000
+```
+
 ## Run Tests & Conformance Gates
 
 ```bash
