@@ -1,0 +1,210 @@
+{
+  "schema_id": "urn:universal:grid:multi_domain_evolution_and_chaos_lab:v1",
+  "generation": 1,
+  "description": "Configuration settings grid governing multi-domain evolutionary ablations (hard spatial topology, 3-tier semantic router cascade, and multi-axis weight-space adapter merging) plus 20-worker concurrent WAL chaos benchmarking and isolated Cloud-PC sandbox runs.",
+  "parameters": {
+    "eval_budget": {
+      "type": "integer_range",
+      "low": 30,
+      "active": 90,
+      "high": 400
+    },
+    "seed_count": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 5,
+      "high": 20
+    },
+    "base_seed": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 307,
+      "high": 10000
+    },
+    "island_count": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 3,
+      "high": 8
+    },
+    "migration_interval": {
+      "type": "integer_range",
+      "low": 4,
+      "active": 12,
+      "high": 40
+    },
+    "scale_max": {
+      "type": "integer_range",
+      "low": 100,
+      "active": 100,
+      "high": 100
+    },
+    "percent_precision": {
+      "type": "integer_range",
+      "low": 1000,
+      "active": 1000,
+      "high": 10000
+    },
+    "qd_bins": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 5,
+      "high": 10
+    },
+    "ucb_exploration_pct": {
+      "type": "integer_range",
+      "low": 50,
+      "active": 140,
+      "high": 300
+    },
+    "router_workload_queries": {
+      "type": "integer_range",
+      "low": 100,
+      "active": 400,
+      "high": 2000
+    },
+    "router_target_accuracy_pct": {
+      "type": "integer_range",
+      "low": 85,
+      "active": 94,
+      "high": 99
+    },
+    "router_target_p95_ms": {
+      "type": "integer_range",
+      "low": 15,
+      "active": 45,
+      "high": 200
+    },
+    "router_target_cost_savings_pct": {
+      "type": "integer_range",
+      "low": 40,
+      "active": 78,
+      "high": 95
+    },
+    "router_tier0_ms": {
+      "type": "integer_range",
+      "low": 1,
+      "active": 2,
+      "high": 10
+    },
+    "router_tier1_ms": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 8,
+      "high": 30
+    },
+    "router_tier2_ms": {
+      "type": "integer_range",
+      "low": 10,
+      "active": 28,
+      "high": 80
+    },
+    "router_frontier_ms": {
+      "type": "integer_range",
+      "low": 200,
+      "active": 950,
+      "high": 3000
+    },
+    "router_step_delta": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 6,
+      "high": 20
+    },
+    "adapter_axes_count": {
+      "type": "integer_range",
+      "low": 3,
+      "active": 5,
+      "high": 12
+    },
+    "adapter_kl_limit_milli": {
+      "type": "integer_range",
+      "low": 100,
+      "active": 250,
+      "high": 500
+    },
+    "adapter_min_alpha_pct": {
+      "type": "integer_range",
+      "low": 5,
+      "active": 10,
+      "high": 40
+    },
+    "adapter_max_alpha_pct": {
+      "type": "integer_range",
+      "low": 60,
+      "active": 95,
+      "high": 100
+    },
+    "adapter_trim_max_pct": {
+      "type": "integer_range",
+      "low": 40,
+      "active": 85,
+      "high": 95
+    },
+    "adapter_step_pct": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 8,
+      "high": 25
+    },
+    "chaos_worker_count": {
+      "type": "integer_range",
+      "low": 4,
+      "active": 20,
+      "high": 64
+    },
+    "chaos_task_count": {
+      "type": "integer_range",
+      "low": 20,
+      "active": 120,
+      "high": 1000
+    },
+    "chaos_crash_pct": {
+      "type": "integer_range",
+      "low": 5,
+      "active": 15,
+      "high": 40
+    },
+    "chaos_transient_err_pct": {
+      "type": "integer_range",
+      "low": 5,
+      "active": 10,
+      "high": 35
+    },
+    "chaos_duplicate_echo_count": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 6,
+      "high": 20
+    },
+    "cloud_pc_wanted_pull_limit": {
+      "type": "integer_range",
+      "low": 2,
+      "active": 6,
+      "high": 20
+    },
+    "cloud_pc_http_timeout_sec": {
+      "type": "integer_range",
+      "low": 5,
+      "active": 12,
+      "high": 30
+    }
+  },
+  "strategies": [
+    "random_hillclimb",
+    "island_funsearch",
+    "map_elites_qd",
+    "hybrid_island_qd_diag_ucb",
+    "portfolio_qd_thompson_xover"
+  ],
+  "hard_spatial_overrides": {
+    "grid_width": 15,
+    "grid_height": 15,
+    "initial_wall_pct": 52,
+    "target_path_min": 24,
+    "target_path_max": 52,
+    "target_branch_nodes": 10,
+    "target_risk_reward_pairs": 7,
+    "eval_budget_per_strategy": 90
+  }
+}

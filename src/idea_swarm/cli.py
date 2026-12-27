@@ -11,10 +11,14 @@ from .grid_runtime import NodeGridRuntime
 from .intel_emitter import IntelBitEmitter
 from .persistent_swarm import PersistentSwarmRuntime
 from .evolution_lab import EvolutionLabGrid, SpatialEvolutionExperiment
+from .multi_domain_lab import MultiDomainLabGrid, run_all_multi_domain_experiments
+from .cloud_pc_kit import CloudPcSwarmKit
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
 DEFAULT_LAB_GRID = Path(__file__).resolve().parents[2] / "config" / "evolution_lab_grid.json"
+DEFAULT_MULTI_GRID = Path(__file__).resolve().parents[2] / "config" / "multi_domain_experiments_grid.json"
+DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -40,6 +44,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_ab = sub.add_parser("ablate", help="Run controlled multi-seed evolutionary paradigm ablation lab.")
     p_ab.add_argument("--lab-grid", type=Path, default=DEFAULT_LAB_GRID, help="Path to evolution_lab_grid.json.")
     p_ab.add_argument("--out", type=Path, default=None, help="Optional JSON receipt output path.")
+
+    p_ma = sub.add_parser("multi-ablate", help="Run 3-domain evolutionary benchmark + 20-worker WAL chaos stress test.")
+    p_ma.add_argument("--multi-grid", type=Path, default=DEFAULT_MULTI_GRID, help="Path to multi_domain_experiments_grid.json.")
+    p_ma.add_argument("--lab-grid", type=Path, default=DEFAULT_LAB_GRID, help="Path to evolution_lab_grid.json.")
+    p_ma.add_argument("--seeds", type=Path, default=DEFAULT_SEEDS, help="Path to seed ideas JSON.")
+    p_ma.add_argument("--out", type=Path, default=None, help="Optional JSON receipt output path.")
+
+    p_cp = sub.add_parser("cloud-pc", help="Run zero-dependency Grok Bot / Cloud-PC bilateral Org Brain cycle.")
+    p_cp.add_argument("--multi-grid", type=Path, default=DEFAULT_MULTI_GRID, help="Path to multi_domain_experiments_grid.json.")
+    p_cp.add_argument("--workspace", type=Path, default=Path("/tmp/grokbot_cloud_pc_ws"), help="Ephemeral cloud PC workspace.")
+    p_cp.add_argument("--offline", action="store_true", help="Use offline fallback topics instead of live /wanted.json.")
     return ap
 
 
@@ -47,6 +62,27 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = build_parser()
     args = ap.parse_args(argv)
     grid = NodeGridRuntime.from_file(args.grid)
+
+    if args.command == "multi-ablate":
+        report = run_all_multi_domain_experiments(
+            multi_grid_path=args.multi_grid,
+            spatial_grid_path=args.lab_grid,
+            swarm_grid_path=args.grid,
+            seeds_path=args.seeds,
+            chaos_db_path=args.db,
+        )
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report, indent=2))
+        return 0
+
+    if args.command == "cloud-pc":
+        mgrid = MultiDomainLabGrid.from_file(args.multi_grid)
+        kit = CloudPcSwarmKit(grid, mgrid)
+        receipt = kit.run_ephemeral_cloud_pc_cycle(args.workspace, live_pull=not args.offline)
+        print(json.dumps(receipt, indent=2))
+        return 0
 
     if args.command == "ablate":
         lab_grid = EvolutionLabGrid.from_file(args.lab_grid)

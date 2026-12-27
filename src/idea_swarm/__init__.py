@@ -14,6 +14,15 @@ from .evolution_lab import (
     UcbOperatorBandit,
     diagnostic_guided_mutation,
 )
+from .multi_domain_lab import (
+    MultiDomainLabGrid,
+    RouterCascadeBenchmark,
+    ThompsonOperatorBandit,
+    WeightSpaceAdapterBenchmark,
+    run_20_worker_chaos_swarm_benchmark,
+    run_all_multi_domain_experiments,
+)
+from .cloud_pc_kit import CloudPcSwarmKit
 
 __all__ = [
     "GridLedger",
@@ -32,4 +41,11 @@ __all__ = [
     "SpatialTopologyVerifier",
     "UcbOperatorBandit",
     "diagnostic_guided_mutation",
+    "MultiDomainLabGrid",
+    "RouterCascadeBenchmark",
+    "ThompsonOperatorBandit",
+    "WeightSpaceAdapterBenchmark",
+    "run_20_worker_chaos_swarm_benchmark",
+    "run_all_multi_domain_experiments",
+    "CloudPcSwarmKit",
 ]

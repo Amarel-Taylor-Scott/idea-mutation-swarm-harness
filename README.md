@@ -34,6 +34,26 @@ Measured 5-seed results (`72` evaluations per strategy on BFS-verified spatial l
 - `random_hillclimb`: `80.00` mean best fitness, `34.8%` solvable rate, `3.2` QD niches
 - `map_elites_qd` (blind QD without diagnostic repair): `79.20` mean best fitness, `9.8%` solvable rate, `4.8` QD niches
 
+## Multi-Domain Evolutionary Benchmarks, 20-Worker WAL Chaos & Grok Bot Cloud-PC Kit (`v0.3.0`)
+
+Run all three verifiable domains (Hard `15x15` BFS spatial level design, 3-Tier Semantic Router Cascade with `p95` latency cliffs, and 5-Axis TIES/DARE/KL Weight-Space Adapter Merging) plus the 20-worker concurrent SQLite WAL chaos stress test:
+
+```bash
+PYTHONPATH=src python3 -m idea_swarm.cli --db /tmp/chaos20.sqlite multi-ablate --out /tmp/multi_ablate.json
+```
+
+Measured 5-seed results (`90` evals/strategy):
+- **Hard `15x15` Spatial Topology (52% walls, BFS):** `hybrid_island_qd_diag_ucb` scored **`100.0`** (`77.0%` solvable) vs `75.0` hillclimb (`33.6%`), `59.6` FunSearch (`0.8%`), and `42.4` blind MAP-Elites (`0.0%`).
+- **3-Tier Semantic Router Cascade (`p95` cliff):** adding **Neutral-Drift Plateau Traversal** (accepting equal-fitness mutations that strictly shrink constraint violations) raised `hybrid_island_qd_diag_ucb` from `67.6 -> 85.6` (max `100`), beating hillclimb (`80.4`), FunSearch (`66.6`), and blind MAP-Elites (`66.6`).
+- **5-Axis Weight-Space Adapter Algebra (TIES/DARE/KL):** adding **Memetic Multi-Deficit Repair + Elite-Biased Tournament + Thompson Bandit** (`portfolio_qd_thompson_xover`) scored **`98.8`** (max `100`, `6.8` QD niches, `34.2%` mint-gate pass), beating hillclimb (`94.6`, `3.6` QD), FunSearch (`92.0`), and blind MAP-Elites (`85.4`).
+- **20-Worker SQLite WAL Chaos Stress Test:** `120/120` tasks done (`0` lost, `0` SQLite lock errors, `22/22` abrupt worker-crash stale leases reclaimed, `11` transient 503 retries recovered, `31` bilateral board messages, `1.47s`, zero duplicate-evidence confidence inflation).
+
+Run the zero-dependency Grok Bot / Cloud-PC bilateral Org Brain kit inside any isolated `python3 -I` container:
+
+```bash
+PYTHONPATH=src python3 -m idea_swarm.cli cloud-pc --workspace /tmp/grokbot_cloud_pc_ws
+```
+
 ## Run Tests & Conformance Gates
 
 ```bash
