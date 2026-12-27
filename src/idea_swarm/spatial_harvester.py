@@ -273,6 +273,63 @@ class SpatialScopeHarvester:
                             {"incident_number": inum, "primary_situation": sit},
                         )
                     )
+                elif sid == "municipal_permits_sea":
+                    pnum = str(row.get("permitnum") or "sea")
+                    pcls = str(row.get("permittypedesc") or row.get("permitclass") or "Building Permit")
+                    desc = str(row.get("description") or pcls)
+                    stat = str(row.get("statuscurrent") or "")
+                    out.append(
+                        self._build_bit(
+                            sid, cat, reg, loc,
+                            f"Seattle Permit {pnum}: {pcls}",
+                            f"City of Seattle building permit {pnum} ({pcls}, status {stat}): {desc}.",
+                            home, self.get_param("default_severity_informational"), "",
+                            {"permit_number": pnum, "permit_status": stat},
+                        )
+                    )
+                elif sid == "municipal_permits_aus":
+                    pnum = str(row.get("permit_number") or "aus")
+                    ptyp = str(row.get("permit_type_desc") or row.get("work_class") or "Construction Permit")
+                    ploc = str(row.get("permit_location") or loc)
+                    desc = str(row.get("description") or ptyp)
+                    out.append(
+                        self._build_bit(
+                            sid, cat, reg, loc,
+                            f"Austin Permit {pnum}: {ptyp}",
+                            f"City of Austin construction permit {pnum} ({ptyp}) at {ploc}: {desc}.",
+                            home, self.get_param("default_severity_informational"), "",
+                            {"permit_number": pnum, "work_class": str(row.get("work_class") or "")},
+                        )
+                    )
+                elif sid == "municipal_permits_la":
+                    pnum = str(row.get("permit_nbr") or "la")
+                    addr = str(row.get("primary_address") or loc)
+                    apn = str(row.get("apn") or "")
+                    zone = str(row.get("zone") or "")
+                    out.append(
+                        self._build_bit(
+                            sid, cat, reg, loc,
+                            f"Los Angeles LADBS Permit {pnum} (Zone {zone or 'N/A'})",
+                            f"Los Angeles Building & Safety permit {pnum} at {addr} (zip {row.get('zip_code', '')}, parcel APN {apn}, zone {zone}).",
+                            home, self.get_param("default_severity_informational"), "",
+                            {"permit_number": pnum, "parcel_apn": apn, "zone": zone},
+                        )
+                    )
+                elif sid == "municipal_permits_dal":
+                    pnum = str(row.get("permit_number") or "dal")
+                    ptyp = str(row.get("permit_type") or "Inspection Permit")
+                    val = str(row.get("value") or "")
+                    desc = str(row.get("work_description") or ptyp)
+                    idate = str(row.get("issued_date") or "")
+                    out.append(
+                        self._build_bit(
+                            sid, cat, reg, loc,
+                            f"Dallas Permit {pnum}: {ptyp}",
+                            f"City of Dallas permit {pnum} ({ptyp}, valuation {val}, land use {row.get('land_use', '')}): {desc}.",
+                            home, self.get_param("default_severity_informational"), idate,
+                            {"permit_number": pnum, "valuation": val},
+                        )
+                    )
         return out
 
     def harvest_live(self, stream_ids: Optional[List[str]] = None) -> Dict[str, Any]:

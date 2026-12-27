@@ -100,6 +100,50 @@
       "locality": "San Francisco",
       "needs_key": false,
       "license": "open_municipal_data"
+    },
+    {
+      "stream_id": "municipal_permits_sea",
+      "category": "municipal_permits",
+      "provider": "City of Seattle Open Data",
+      "endpoint": "https://data.seattle.gov/resource/76t5-zqzr.json?$limit=6",
+      "primary_home": "https://data.seattle.gov/Permitting/Building-Permits/76t5-zqzr",
+      "region_code": "US-WA",
+      "locality": "Seattle",
+      "needs_key": false,
+      "license": "open_municipal_data"
+    },
+    {
+      "stream_id": "municipal_permits_aus",
+      "category": "municipal_permits",
+      "provider": "City of Austin Open Data",
+      "endpoint": "https://data.austintexas.gov/resource/3syk-w9eu.json?$limit=6",
+      "primary_home": "https://data.austintexas.gov/Building-and-Development/Issued-Construction-Permits/3syk-w9eu",
+      "region_code": "US-TX",
+      "locality": "Austin",
+      "needs_key": false,
+      "license": "open_municipal_data"
+    },
+    {
+      "stream_id": "municipal_permits_la",
+      "category": "public_property_records",
+      "provider": "Los Angeles LADBS Open Data",
+      "endpoint": "https://data.lacity.org/resource/pi9x-tg5x.json?$limit=6",
+      "primary_home": "https://data.lacity.org/City-Infrastructure-Service-Requests/Building-and-Safety-Building-Permits-Issued-from-2/pi9x-tg5x",
+      "region_code": "US-CA",
+      "locality": "Los Angeles",
+      "needs_key": false,
+      "license": "open_municipal_data"
+    },
+    {
+      "stream_id": "municipal_permits_dal",
+      "category": "municipal_permits",
+      "provider": "City of Dallas Open Data",
+      "endpoint": "https://www.dallasopendata.com/resource/e7gq-4sah.json?$limit=6",
+      "primary_home": "https://www.dallasopendata.com/Economy/Building-Inspection-Permits/e7gq-4sah",
+      "region_code": "US-TX",
+      "locality": "Dallas",
+      "needs_key": false,
+      "license": "open_municipal_data"
     }
   ]
 }

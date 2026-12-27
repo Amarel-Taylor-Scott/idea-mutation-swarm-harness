@@ -54,6 +54,8 @@ from .north_star_adapters import (
     MultiResolutionANNIndex,
     TypedObjectSchema,
 )
+from .quality_gates import MutationKillVerifier, ResourceLeakGuard, TraceToRegressionCompiler
+from .usefulness_benchmark import IntelUsefulnessABHarness
 
 __all__ = [
     "GridLedger",
@@ -110,4 +112,8 @@ __all__ = [
     "MultiResolutionANNIndex",
     "BoundVerifier",
     "DeterministicQueryDecomposer",
+    "TraceToRegressionCompiler",
+    "MutationKillVerifier",
+    "ResourceLeakGuard",
+    "IntelUsefulnessABHarness",
 ]

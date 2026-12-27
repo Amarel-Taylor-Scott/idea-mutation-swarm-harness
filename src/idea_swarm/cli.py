@@ -23,6 +23,7 @@ from .federated_storage import FederatedStorageRouter
 from .autoscaler import AimdSwarmWorkerAutoscaler, WarmPoolShardAutoscaler
 from .spatial_harvester import SpatialScopeHarvester
 from .north_star_adapters import DeterministicQueryDecomposer
+from .usefulness_benchmark import IntelUsefulnessABHarness
 
 
 DEFAULT_GRID = Path(__file__).resolve().parents[2] / "config" / "mutation_swarm_grid.json"
@@ -34,6 +35,7 @@ DEFAULT_SHARD_GRID = Path(__file__).resolve().parents[2] / "config" / "sparse_ca
 DEFAULT_FED_GRID = Path(__file__).resolve().parents[2] / "config" / "federated_storage_and_taedri_grid.json"
 DEFAULT_AUTO_GRID = Path(__file__).resolve().parents[2] / "config" / "autoscaler_grid.json"
 DEFAULT_SPATIAL_GRID = Path(__file__).resolve().parents[2] / "config" / "spatial_intelligence_grid.json"
+DEFAULT_AB_GRID = Path(__file__).resolve().parents[2] / "config" / "quality_and_ab_benchmark_grid.json"
 DEFAULT_SEEDS = Path(__file__).resolve().parents[2] / "examples" / "seed_ideas.json"
 
 
@@ -126,6 +128,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_dq = sub.add_parser("decompose-query", help="Decompose a compound question into sub-queries using TAEDRI DeterministicQueryDecomposer.")
     p_dq.add_argument("--spatial-grid", type=Path, default=DEFAULT_SPATIAL_GRID, help="Path to spatial_intelligence_grid.json.")
     p_dq.add_argument("--query", type=str, required=True, help="Compound query string.")
+
+    p_ab2 = sub.add_parser("ab-bench", help="Run paired With-Intel vs Without-Intel A/B usefulness benchmark across live endpoints.")
+    p_ab2.add_argument("--ab-grid", type=Path, default=DEFAULT_AB_GRID, help="Path to quality_and_ab_benchmark_grid.json.")
+    p_ab2.add_argument("--base-url", type=str, default="https://intel.teleionlabs.com", help="Live Org Brain base URL.")
+    p_ab2.add_argument("--out", type=Path, default=None, help="Optional JSON receipt output path.")
     return ap
 
 
@@ -254,6 +261,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "decompose-query":
         dec = DeterministicQueryDecomposer(json.loads(args.spatial_grid.read_text(encoding="utf-8")))
         print(json.dumps({"query": args.query, "subqueries": dec.decompose(args.query)}, indent=2))
+        return 0
+
+    if args.command == "ab-bench":
+        harness = IntelUsefulnessABHarness.from_file(args.ab_grid)
+        rep = harness.run_live_suite(base_url=args.base_url)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(rep, indent=2))
         return 0
 
     if args.command == "cloud-pc":

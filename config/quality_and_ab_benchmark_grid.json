@@ -1,0 +1,43 @@
+{
+  "schema_id": "universal.quality_gates_and_ab_benchmark_grid.v1",
+  "version": "1.0.0",
+  "created_at": "2026-12-27",
+  "description": "Domain-agnostic Configuration Settings Grid governing TraceToRegressionCompiler, MutationKillVerifier, ResourceLeakGuard, and paired With-vs-Without Org Brain A/B usefulness benchmarking.",
+  "parameters": {
+    "score_scale_max": {"type": "integer_range", "low": 100, "active": 100, "high": 100},
+    "min_mutation_kill_pct": {"type": "integer_range", "low": 70, "active": 90, "high": 100},
+    "max_fd_leak_delta": {"type": "integer_range", "low": 0, "active": 2, "high": 10},
+    "hash_prefix_len": {"type": "integer_range", "low": 8, "active": 16, "high": 32},
+    "ab_usable_floor": {"type": "integer_range", "low": 50, "active": 70, "high": 85},
+    "ab_pace_ms": {"type": "integer_range", "low": 300, "active": 750, "high": 3000},
+    "http_timeout_seconds": {"type": "integer_range", "low": 5, "active": 20, "high": 45},
+    "ms_multiplier": {"type": "integer_range", "low": 1000, "active": 1000, "high": 1000},
+    "shrinkage_prior_strength": {"type": "integer_range", "low": 1, "active": 3, "high": 20},
+    "shrinkage_baseline_score": {"type": "integer_range", "low": 25, "active": 50, "high": 75},
+    "breadth_penalty_scale": {"type": "integer_range", "low": 1, "active": 4, "high": 15},
+    "round_digits": {"type": "integer_range", "low": 2, "active": 2, "high": 4},
+    "control_baseline_hit_score": {"type": "integer_range", "low": 10, "active": 25, "high": 50},
+    "treatment_bonus_primary_link": {"type": "integer_range", "low": 5, "active": 15, "high": 30},
+    "treatment_bonus_top_match": {"type": "integer_range", "low": 10, "active": 25, "high": 50}
+  },
+  "ab_benchmark_tasks": [
+    {"task_id": "ab-01", "domain": "3d_rendering", "query": "Three.js r188 HDRLoader post-processing pass order SSAA UnrealBloomPass OutputPass", "expected_signals": ["hdrloader", "three", "bloom", "outputpass", "render"], "endpoint": "ask"},
+    {"task_id": "ab-02", "domain": "game_design", "query": "game feel coyote time input buffering hitstop frame data", "expected_signals": ["coyote", "buffer", "hitstop", "game", "feel"], "endpoint": "ask"},
+    {"task_id": "ab-03", "domain": "game_design", "query": "procedural level generation Wave Function Collapse BSP dungeon", "expected_signals": ["wave", "collapse", "bsp", "procedural", "dungeon"], "endpoint": "ask"},
+    {"task_id": "ab-04", "domain": "weight_space", "query": "TIES merging DARE adapter weight space editing LoRA mergekit", "expected_signals": ["ties", "dare", "merge", "adapter", "lora"], "endpoint": "ask"},
+    {"task_id": "ab-05", "domain": "evolutionary_qd", "query": "MAP-Elites quality diversity neutral-drift plateau traversal island", "expected_signals": ["map", "elites", "neutral", "island", "qd"], "endpoint": "ask"},
+    {"task_id": "ab-06", "domain": "swarms", "query": "persistent SQLite WAL agent swarm stale lease recovery cold crash", "expected_signals": ["sqlite", "wal", "lease", "swarm", "crash"], "endpoint": "ask"},
+    {"task_id": "ab-07", "domain": "pypi_contracts", "query": "anyio check_cancelled python api contract typed signature", "expected_signals": ["anyio", "check_cancelled", "python", "contract"], "endpoint": "ask"},
+    {"task_id": "ab-08", "domain": "pypi_contracts", "query": "networkx python api contract typed signature", "expected_signals": ["networkx", "python", "contract", "signature"], "endpoint": "ask"},
+    {"task_id": "ab-09", "domain": "cloud_scale", "query": "scale cloudflare d1 beyond 10gb hot d1 cold r2 split sharding", "expected_signals": ["d1", "10gb", "r2", "sharding", "cloudflare"], "endpoint": "ask"},
+    {"task_id": "ab-10", "domain": "cloud_scale", "query": "warm standby shard pool autoscaling cloudflare d1 aimd workers", "expected_signals": ["warm", "shard", "autoscaling", "aimd", "d1"], "endpoint": "ask"},
+    {"task_id": "ab-11", "domain": "federated_storage", "query": "federated multi-cloud storage cloudflare r2 github huggingface aws s3 google drive", "expected_signals": ["r2", "github", "huggingface", "s3", "storage"], "endpoint": "ask"},
+    {"task_id": "ab-12", "domain": "taedri_patterns", "query": "TAEDRI Chain Fusion co-adoption composite kits representation expansion", "expected_signals": ["chain", "fusion", "representation", "taedri", "kit"], "endpoint": "ask"},
+    {"task_id": "ab-13", "domain": "taedri_patterns", "query": "TAEDRI winners curse shrinkage negative twin nogood ledger subgraph memoization", "expected_signals": ["shrinkage", "nogood", "memoization", "taedri"], "endpoint": "ask"},
+    {"task_id": "ab-14", "domain": "baltor_patterns", "query": "Baltor monotonic fencing tokens barren reselection circuit breaker swarm", "expected_signals": ["fencing", "barren", "baltor", "swarm", "zombie"], "endpoint": "ask"},
+    {"task_id": "ab-15", "domain": "agent_protocols", "query": "Protocol S2 multi-forge github gitlab pypi huggingface open data", "expected_signals": ["protocol", "gitlab", "pypi", "huggingface", "github"], "endpoint": "ask"},
+    {"task_id": "ab-16", "domain": "business_ops", "query": "small business accounting payroll software pricing QuickBooks Gusto", "expected_signals": ["payroll", "pricing", "quickbooks", "gusto", "business"], "endpoint": "ask"},
+    {"task_id": "ab-17", "domain": "regional_intel", "query": "FEMA", "expected_signals": ["fema", "declaration", "storm", "disaster"], "endpoint": "geo"},
+    {"task_id": "ab-18", "domain": "regional_intel", "query": "USGS", "expected_signals": ["usgs", "earthquake", "seismic"], "endpoint": "geo"}
+  ]
+}
